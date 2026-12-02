@@ -3,8 +3,8 @@
    처음엔 Actions 에서 "Run workflow" 로 한 번 돌려서 로그에 서비스별 곡 수와 1위 곡이 나오는지 확인하세요. */
 import fs from "fs";
 
-const FILE = "data/ranks.json";
-const MATCH = /정국|jung\s?kook|jungkook/i;
+const FILE = process.env.RANKS_FILE || "data/ranks.json";   // 테스트할 때만 다른 파일로 바꿔요
+const MATCH = process.env.MATCH_TEST ? new RegExp(process.env.MATCH_TEST, "i") : /정국|jung\s?kook|jungkook/i;   // 테스트할 때만 다른 가수로 바꿔요
 // 가수 이름에 정국이 없는 참여곡: 곡 제목을 적어요 (update-melon.mjs 와 같은 목록으로 맞춰 주세요)
 const EXTRA = ["Love is Blind"];
 const isJK = (c) => MATCH.test(c.artist ?? "") || MATCH.test(c.title ?? "") ||
