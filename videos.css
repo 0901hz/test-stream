@@ -1,0 +1,55 @@
+nav a.on { color: var(--text); border-color: var(--accent); }
+
+.v-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+
+.v-sec { margin: 14px 0 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+.v-sec:first-child { margin-top: 0; }
+
+.v-card { display: grid; grid-template-columns: 150px 1fr; align-items: stretch; overflow: hidden;
+  color: var(--text); text-decoration: none; background: var(--surface);
+  border: 1px solid transparent; border-radius: 12px; transition: transform 0.2s, border-color 0.2s; }
+.v-card:hover { transform: translateY(-2px); border-color: #4a4a52; }
+.v-card.near { border-color: var(--accent); }
+.v-card.soon { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.v-card img { display: block; width: 100%; height: 100%; object-fit: cover; background: rgba(255, 255, 255, 0.04); }
+
+.v-body { display: grid; grid-template-columns: 1fr minmax(220px, 1.2fr); column-gap: 24px; align-content: center; padding: 8px 18px; }
+.v-title { grid-column: 1; grid-row: 1; align-self: end; margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; word-break: keep-all; }
+.v-date  { grid-column: 1; grid-row: 2; align-self: start; margin: 2px 0 0; font-size: 12px; color: #8a8a92; }
+.v-views { grid-column: 2; grid-row: 1; margin: 0; font-size: 18px; font-weight: 900; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.v-views small { margin-left: 4px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.v-left  { grid-column: 2; grid-row: 2; margin: 0 0 6px; font-size: 12px; color: var(--muted); word-break: keep-all; }
+.v-left b { color: var(--accent); font-weight: 800; }
+
+.v-bar { grid-column: 2; grid-row: 3; height: 6px; overflow: hidden; background: rgba(255, 255, 255, 0.08); border-radius: 99px; }
+.v-bar i { display: block; height: 100%; width: var(--p, 0%); background: var(--accent); border-radius: 99px; transition: width 0.8s; }
+.v-pct { display: none; }
+
+.v-badge { display: inline-block; margin-right: 8px; padding: 1px 8px; font-size: 11px; font-weight: 800;
+  color: #0b0b0d; background: var(--accent); border-radius: 99px; vertical-align: 2px; }
+.v-badge.soon { color: var(--accent); background: transparent; border: 1px solid var(--accent); padding: 0 7px; }
+
+.v-note { margin: 24px 0 0; font-size: 12px; color: #8a8a92; }
+.v-empty { margin: 0; padding: 40px 0; text-align: center; color: var(--muted); }
+
+@media (max-width: 640px) {
+  /* 휴대폰: PC처럼 가로 카드 (왼쪽 작은 썸네일, 오른쪽 글자) */
+  .v-card { grid-template-columns: 108px minmax(0, 1fr); align-items: center; }
+  .v-card img { height: auto; aspect-ratio: 16 / 9; align-self: center; margin-left: 8px; border-radius: 6px; }
+  .v-body { grid-template-columns: 1fr; padding: 8px 12px; }
+  .v-title, .v-date, .v-views, .v-left, .v-bar { grid-column: 1; grid-row: auto; }
+  .v-title { font-size: 13px; }
+  .v-date { display: none; }
+  .v-views { margin-top: 2px; font-size: 16px; }
+  .v-left { margin: 0 0 5px; font-size: 11px; }
+  .v-bar { height: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v-card, .v-bar i { transition: none; }
+}
+
+/* 하루 증가량 */
+.v-day { grid-column: 1; grid-row: 3; align-self: start; margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+.v-day b { font-weight: 800; color: #ff8a8a; }
+.v-day small { margin-left: 4px; font-size: 11px; color: #74747c; }
+@media (max-width: 640px) { .v-day { grid-column: 1; grid-row: auto; margin: 0 0 4px; font-size: 11px; } }

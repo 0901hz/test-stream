@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>차트 - 정국 음원정보팀</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="streams.css?v=21">
+  <link rel="stylesheet" href="theme-v2.css?v=3">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <a class="logo" href="index.html">정국 음원정보팀</a>
+    </div>
+    <nav>
+      <a href="index.html">홈<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg></a>
+      <a href="guide.html">스밍준비<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12z"/><path d="M19 16h-12a2 2 0 0 0 -2 2"/><path d="M9 8h6"/></svg></a>
+      <a href="streams.html" class="on">차트<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/></svg></a>
+      <a href="videos.html">유튜브<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13 -8z"/></svg></a>
+      <a href="albums.html">앨범<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M7 12a5 5 0 0 1 5 -5"/><path d="M12 17a5 5 0 0 0 5 -5"/></svg></a>
+      <a href="stages.html">무대<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12.9a5 5 0 1 0 -3.902 -3.9"/><path d="M15 12.9l-3.902 -3.899l-7.513 8.584a2 2 0 1 0 2.827 2.83l8.588 -7.515z"/></svg></a>
+      <a href="records.html">기록<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21l8 0"/><path d="M12 17l0 4"/><path d="M7 4l10 0"/><path d="M17 4v8a5 5 0 0 1 -10 0v-8"/><path d="M3 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></svg></a>
+    </nav>
+  </header>
+
+  <main class="sub-page">
+    <div class="gh">
+      <div class="gh-l">
+        <h1>차트</h1>
+        <p id="stSub"></p>
+      </div>
+      <div class="gh-r">
+        <span class="gh-date" id="stDate"></span>
+        <button type="button" class="ci-btn" id="ciBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></svg>차트 안내</button>
+      </div>
+    </div>
+
+    <div class="gt" id="stTabs" role="group" aria-label="차트 종류">
+      <a href="#melon" data-id="melon" style="--c:#1fa24f"><i></i><b>멜론</b><span>TOP100 · HOT100 · 일간 · 주간 · 월간</span></a>
+      <a href="#spotify" data-id="spotify" style="--c:#0f9d8a"><i></i><b>스포티파이</b><span>누적 스트리밍</span></a>
+    </div>
+
+    <section id="stSpotify" class="st-pane" hidden>
+      <div class="st-sum" id="stSum" hidden></div>
+      <div class="st-bar-top" id="stTop" hidden>
+        <span class="st-cnt" id="stCnt"></span>
+        <div class="st-sort" id="stSort">
+          <button type="button" class="st-sort-btn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M7 12h10"/><path d="M10 18h4"/></svg><span id="stSortLb">누적순</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></button>
+          <div class="st-menu" hidden><button type="button" data-k="streams" class="on">누적순</button><button type="button" data-k="daily">일간순</button></div>
+        </div>
+      </div>
+      <ol class="st-list" id="stream-list"><li class="st-empty">불러오는 중...</li></ol>
+    </section>
+
+    <section id="stMelon" class="st-pane">
+      <div class="mx-seg" id="maSeg" role="group" aria-label="보기 방식">
+        <button type="button" data-v="song" aria-pressed="true">곡별</button>
+        <button type="button" data-v="chart" aria-pressed="false">차트별</button>
+      </div>
+      <div id="maBox"><p class="lv-empty">불러오는 중...</p></div>
+      <div id="recLive" hidden></div>
+    </section>
+  </main>
+  <div class="ci-ov" id="ciOv" hidden>
+    <div class="ci-box" role="dialog" aria-modal="true" aria-labelledby="ciTitle">
+      <div class="ci-hd"><b id="ciTitle">차트 안내</b><button type="button" class="ci-x" aria-label="닫기">×</button></div>
+      <div id="ciBody"></div>
+    </div>
+  </div>
+  <footer class="site-foot">
+    <p>ⓒ 2026 정국 음원정보팀. All rights reserved.</p>
+    <p>본 사이트는 비영리 팬 사이트이며, 아티스트 관련 콘텐츠의 권리는 각 권리자에게 있습니다.</p>
+  </footer>
+
+  <script>
+    window.stDates = window.stDates || {};
+    var SUB = { spotify: "스포티파이 곡별 누적 스트리밍과 일간 증가량이에요. 원곡만 모았어요.", melon: "멜론 차트에 오른 발매곡과 참여곡이에요. 곡을 누르면 순위 기록을 볼 수 있어요." };
+    window.stRender = function () {
+      var id = location.hash.replace("#", "") === "spotify" ? "spotify" : "melon";
+      document.getElementById("stSpotify").hidden = id !== "spotify";
+      document.getElementById("stMelon").hidden = id !== "melon";
+      document.getElementById("stSub").textContent = SUB[id];
+      document.getElementById("stDate").textContent = window.stDates[id] || "";
+      document.querySelectorAll("#stTabs a").forEach(function (a) {
+        if (a.dataset.id === id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      });
+      document.title = (id === "melon" ? "멜론" : "스포티파이") + " 차트 - 정국 음원정보팀";
+    };
+    window.addEventListener("hashchange", function () { window.stRender(); window.scrollTo(0, 0); });
+    window.stRender();
+</script>
+  <script src="records-data.js?v=11"></script>
+  <script src="melon-fill-data.js?v=3"></script>
+  <script src="records-live.js?v=31"></script>
+  <script src="melon-all.js?v=7"></script>
+
+  <script type="module">
+    const ID = "6HaGTQPmzraVmaVxvz6EUc";
+    const fmt = (n) => Number(n).toLocaleString("ko-KR");
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const clean = (t) => t.replace(/\s*[\(\[][^\)\]]*[\)\]]/g, "").trim();
+    const VER = /remix|instrumental|acapella|a cappella|sped up|slowed|\bmix\b|band ver|alternate|extended/i;
+    const list = document.getElementById("stream-list");
+
+    try {
+      const db = await (await fetch("data/streams.json")).json();
+      const jk = db[ID];
+      const top = Object.values(jk.songs).filter((s) => !VER.test(s.title)).sort((a, b) => b.streams - a.streams);
+      window.stDates.spotify = "기준일 " + jk.date.replace(/-/g, ". ") + ".";
+      const kr = (n) => { const e = Math.floor(n / 1e8), m = Math.floor((n % 1e8) / 1e4); return (e ? e + "억" : "") + (m ? (e ? " " : "") + fmt(m) + "만" : "") || fmt(n); };
+      const goal = (n, st) => Math.floor(n / st) * st + st;
+      const eta = (left, d) => { if (!d) return ""; const n = Math.ceil(left / d); return n > 999 ? "" : " · 약 " + fmt(n) + "일"; };
+      const total = top.reduce((t, s) => t + (s.daily || 0), 0);
+      const sum = document.getElementById("stSum");
+      const SOON = 30, days = (s) => s.daily ? Math.ceil((goal(s.streams, 1e8) - s.streams) / s.daily) : Infinity;
+      const nBil = top.filter((s) => s.streams >= 1e9).length, nSoon = top.filter((s) => days(s) <= SOON).length;
+      sum.innerHTML = '<div class="st-sum-a"><small>' + jk.date.slice(5).replace("-", ".") + ' 하루 전체 곡 합계</small><b>+' + fmt(total) + "</b></div>" +
+        '<div class="st-chips">' + (nBil ? "<span>10억+ " + nBil + "곡</span>" : "") + (nSoon ? '<span class="g">곧 달성 ' + nSoon + "곡</span>" : "") + "</div>";
+      sum.hidden = false;
+      const rank = new Map(top.map((s, i) => [s, i + 1]));
+      const draw = (k) => {
+        const list2 = k === "daily" ? top.slice().sort((a, b) => (b.daily || 0) - (a.daily || 0)) : top;
+        list.innerHTML = list2.map((s, i) => {
+          const g = goal(s.streams, 1e8), pct = Math.max(2, Math.round((s.streams - (g - 1e8)) / 1e8 * 100));
+          const big = s.streams >= 1e9 ? goal(s.streams, 5e8) : 0;
+          const soon = days(s) <= SOON;
+          return `
+        <li class="st-row${i < 3 ? " top" : ""}">
+          <span class="st-no">${i + 1}</span>
+          <div class="st-main"><h3>${esc(clean(s.title))}${s.feature ? '<em class="st-tag">참여</em>' : ""}${s.streams >= 1e9 ? '<em class="st-tag bil">' + Math.floor(s.streams / 1e9) * 10 + '억+</em>' : ""}</h3><p>누적 <b>${fmt(s.streams)}</b>${k === "daily" ? " · 누적 " + rank.get(s) + "위" : ""}<span class="st-dm"> · 일간 <em>+${fmt(s.daily)}</em></span></p>
+            <div class="st-bar${soon ? " soon" : ""}"><i style="width:${pct}%"></i></div><p class="st-goal${soon ? " soon" : ""}"><span>${kr(g)}까지</span><span>${kr(g - s.streams)} 남음${eta(g - s.streams, s.daily)}</span></p>${big && big !== g ? `<p class="st-goal big"><span>${kr(big)}까지</span><span>${kr(big - s.streams)} 남음${eta(big - s.streams, s.daily)}</span></p>` : '<p class="st-goal big empty" aria-hidden="true"><span>&nbsp;</span></p>'}</div>
+          <div class="st-day"><small>일간</small><strong>+${fmt(s.daily)}</strong></div>
+        </li>`;
+        }).join("");
+      };
+      draw("streams");
+      document.getElementById("stCnt").textContent = "전체 " + top.length + "곡";
+      document.getElementById("stTop").hidden = false;
+      const sort = document.getElementById("stSort"), btn = sort.querySelector(".st-sort-btn"), menu = sort.querySelector(".st-menu");
+      const openMenu = (on) => { menu.hidden = !on; btn.setAttribute("aria-expanded", on ? "true" : "false"); };
+      btn.addEventListener("click", (e) => { e.stopPropagation(); openMenu(menu.hidden); });
+      menu.addEventListener("click", (e) => {
+        const b = e.target.closest("button"); if (!b) return;
+        menu.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+        document.getElementById("stSortLb").textContent = b.textContent;
+        openMenu(false); draw(b.dataset.k);
+      });
+      document.addEventListener("click", () => openMenu(false));
+      window.stRender();
+    } catch (e) {
+      list.innerHTML = '<li class="st-empty">데이터를 불러오지 못했어요.</li>';
+    }
+  </script>
+  <script>
+  (function () {
+    var INFO = {
+      melon: [
+        ["TOP100 · HOT100", "한 시간마다 갱신해요. ▲▼는 1시간 전과 비교한 값이에요. 01~07시는 멜론 차트 프리징 구간이에요."],
+        ["일간 · 주간 · 월간", "하루 한 번(오후 1시 이후) 갱신해요. ▲▼는 일간은 전날, 주간 · 월간은 직전 집계와 비교한 값이에요."],
+        ["곡 상세", "곡을 누르면 시간별 · 일간 순위를 볼 수 있어요. 기록은 수집을 시작한 날부터 쌓여요."],
+        ["표시", "–는 그 차트에 오르지 않았다는 뜻이에요."]
+      ],
+      spotify: [
+        ["갱신", "하루 한 번 자동으로 갱신돼요."],
+        ["곡 기준", "원곡만 모았어요. 리믹스 · 인스트루멘털 같은 버전은 빼요."],
+        ["출처", "kworb.net (스포티파이 집계 기준)"]
+      ]
+    };
+    var ov = document.getElementById("ciOv"), body = document.getElementById("ciBody"), btn = document.getElementById("ciBtn");
+    function open() {
+      var id = location.hash.replace("#", "") === "spotify" ? "spotify" : "melon";
+      body.innerHTML = INFO[id].map(function (r) { return "<h4>" + r[0] + "</h4><p>" + r[1] + "</p>"; }).join("");
+      ov.hidden = false; document.body.style.overflow = "hidden"; ov.querySelector(".ci-x").focus();
+    }
+    function close() { if (ov.hidden) return; ov.hidden = true; document.body.style.overflow = ""; btn.focus(); }
+    btn.addEventListener("click", open);
+    ov.addEventListener("click", function (e) { if (e.target === ov || e.target.closest(".ci-x")) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  })();
+  </script>
+  <script src="tabbar.js?v=1" defer></script>
+  <script data-goatcounter="https://0901hz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>음원 가이드 - 정국 음원정보팀</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&display=swap">
+  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="guide.css?v=72">
+  <link rel="stylesheet" href="theme-v2.css?v=3">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <a class="logo" href="index.html">정국 음원정보팀</a>
+    </div>
+
+    <nav>
+      <a href="index.html">홈<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg></a>
+      <a href="guide.html" class="on">스밍준비<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12z"/><path d="M19 16h-12a2 2 0 0 0 -2 2"/><path d="M9 8h6"/></svg></a>
+      <a href="streams.html">차트<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/></svg></a>
+      <a href="videos.html">유튜브<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13 -8z"/></svg></a>
+      <a href="albums.html">앨범<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M7 12a5 5 0 0 1 5 -5"/><path d="M12 17a5 5 0 0 0 5 -5"/></svg></a>
+      <a href="stages.html">무대<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12.9a5 5 0 1 0 -3.902 -3.9"/><path d="M15 12.9l-3.902 -3.899l-7.513 8.584a2 2 0 1 0 2.827 2.83l8.588 -7.515z"/></svg></a>
+      <a href="records.html">기록<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21l8 0"/><path d="M12 17l0 4"/><path d="M7 4l10 0"/><path d="M17 4v8a5 5 0 0 1 -10 0v-8"/><path d="M3 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></svg></a>
+    </nav>
+  </header>
+
+  <main class="guide-page">
+    <div class="gh">
+      <div class="gh-l">
+        <h1 id="gTitle">음원 사이트별 가이드</h1>
+        <p id="gSub"></p>
+      </div>
+    </div>
+
+    <div class="gt" id="gTabs">
+      <a href="#" data-id="" style="--c:#bdbdc4"><i></i><b>시작하기</b><span>한눈에</span></a>
+      <a href="#melon" data-id="guide" style="--c:#b4b4bb"><i></i><b>음원 가이드</b><span>서비스별</span></a>
+      <a href="#stream" data-id="stream" style="--c:#b4b4bb"><i></i><b>스밍리스트</b><span>곡 순서</span></a>
+      <a href="#oneclick" data-id="oneclick" style="--c:#bdbdc4"><i></i><b>원클릭</b><span>바로 담기</span></a>
+      <a href="#faq" data-id="faq" style="--c:#b4b4bb"><i></i><b>자주 묻는 질문</b></a>
+    </div>
+
+    <div class="gt gt-svc" id="gSvc" hidden>
+      <a href="#melon" data-id="melon"><i></i><b>멜론</b><span>#1</span></a>
+      <a href="#genie" data-id="genie"><i></i><b>지니</b><span>#2</span></a>
+      <a href="#flo" data-id="flo"><i></i><b>플로</b><span>#3</span></a>
+      <a href="#bugs" data-id="bugs"><i></i><b>벅스</b><span>#3</span></a>
+      <a href="#vibe" data-id="vibe"><i></i><b>바이브</b><span>#3</span></a>
+      <a href="#spotify" data-id="spotify"><i></i><b>스포티파이</b><span>준비중</span></a>
+      <a href="#apple" data-id="apple"><i></i><b>애플뮤직</b><span>준비중</span></a>
+    </div>
+
+  
+    <section class="g-hero" id="gList">
+      <div class="rm-top"><p class="rm-h">스밍 준비, 순서대로 해요</p><button type="button" class="rm-reset" id="rmReset">처음부터</button></div>
+      <div class="rm-bar"><span id="rmBar"></span></div>
+      <p class="rm-cnt" id="rmCnt"></p>
+      <ol class="rm" id="rm">
+        <li class="rm-st"><span class="rm-dot">1</span><div class="rm-card">
+          <button type="button" class="rm-hd"><span><b>이용권 고르기</b><small>한 곳만 산다면 멜론</small></span><i>›</i></button>
+          <div class="rm-body">
+        <ol class="g-rank">
+        <li class="hi">
+        <b class="no">1</b>
+        <h2><a href="#melon">멜론</a></h2>
+        <p>가장 많이 쓰는 사이트예요. 모든 음악방송 집계에 반영돼요. <span class="rk-tags"><span style="--c:#1fa24f">1시간 1회 집계</span><span style="--c:#1fa24f">스밍 40 · 다운 60</span></span></p>
+        </li>
+        <li class="hi">
+        <b class="no">2</b>
+        <h2><a href="#genie">지니</a> · <a href="#flo">플로</a></h2>
+        <p>멜론 다음으로 챙기면 좋아요. 모든 음악방송 집계에 반영돼요. <span class="rk-tags"><span style="--c:#3b6fd8">지니 1시간 1회 · 스밍 50 · 다운 50</span><span style="--c:#2fa8d9">플로 24시간 누적 · 스밍 100</span></span></p>
+        </li>
+        <li class="lo">
+        <b class="no">3</b>
+        <h2><a href="#bugs">벅스</a> · <a href="#vibe">바이브</a></h2>
+        <p>일부 음악방송 집계에 반영돼요. 다운총공이 열리면 함께해요. <span class="rk-tags"><span style="--c:#e0612e">벅스 1시간 1회 · 스밍 20 · 다운 80</span><span style="--c:#7c4dcc">바이브 1일 집계 · 스밍 100</span></span></p>
+        </li>
+        <li class="lo">
+        <b class="no">4</b>
+        <h2><a href="#spotify">스포티파이</a> · <a href="#apple">애플뮤직</a></h2>
+        <p>써클차트 집계에 반영돼요. 함께 이용해 보세요.</p>
+        </li>
+        </ol>
+
+        <p class="g-sum">
+        이용권이 하나뿐이라면 멜론을 추천해요. 하나 더 쓸 수 있다면 지니, 플로 순으로 살펴보세요.
+        </p>
+        <p class="g-asof">음악방송 반영 여부는 최종 수정일 기준이에요. 방송사 기준이 바뀌면 달라질 수 있어요.</p>
+            <button type="button" class="rm-ok">했어요</button>
+          </div></div></li>
+        <li class="rm-st"><span class="rm-dot">2</span><div class="rm-card">
+          <button type="button" class="rm-hd"><span><b>앱 설정하기</b><small>처음 한 번만 · 약 3분</small></span><i>›</i></button>
+          <div class="rm-body">
+            <p>재생목록, 음질, 캐시 설정을 바꿔요. 서비스마다 위치가 달라서 쓰는 앱 가이드를 열어 주세요.</p>
+            <div class="rm-links"><a href="#melon">멜론</a><a href="#genie">지니</a><a href="#flo">플로</a><a href="#bugs">벅스</a><a href="#vibe">바이브</a></div>
+            <button type="button" class="rm-ok">했어요</button>
+          </div></div></li>
+        <li class="rm-st"><span class="rm-dot">3</span><div class="rm-card">
+          <button type="button" class="rm-hd"><span><b>캐시 충전하기</b><small>다운로드도 할 때 · 폰에서</small></span><i>›</i></button>
+          <div class="rm-body">
+            <p>다운로드는 캐시로 결제해요. 받기 전에 미리 충전해 두세요. 스밍만 한다면 건너뛰어도 돼요.</p>
+            <div class="rm-links"><a href="melon-cash.html">멜론 캐시 충전</a></div>
+            <button type="button" class="rm-ok">했어요</button>
+          </div></div></li>
+        <li class="rm-st"><span class="rm-dot">4</span><div class="rm-card">
+          <button type="button" class="rm-hd"><span><b>다운로드 받기</b><small>개별곡 → FLAC 순서로</small></span><i>›</i></button>
+          <div class="rm-body">
+            <p>곡마다 이 순서로 받아요. 자세한 화면은 다운 가이드에서 볼 수 있어요.</p>
+            <ul class="rm-notes"><li>다운로드는 아이디당 1회만 반영돼요. 재다운로드는 반영되지 않아요</li><li>개별곡(MP3)과 FLAC은 종류별로 따로, 각각 한 번씩 반영돼요</li><li>같은 시간대에 몰아서 받지 마세요</li></ul>
+            <div class="rm-links"><a href="#melon-down">멜론 다운 가이드</a></div>
+            <button type="button" class="rm-ok">했어요</button>
+          </div></div></li>
+        <li class="rm-st"><span class="rm-dot">5</span><div class="rm-card">
+          <button type="button" class="rm-hd"><span><b>스밍리스트 담기</b><small>원클릭으로 한 번에</small></span><i>›</i></button>
+          <div class="rm-body">
+            <p>링크를 1번부터 순서대로 누르면 재생목록에 곡이 담겨요.</p>
+            <div class="rm-links"><a href="#oneclick">원클릭으로 담기</a><a href="#stream">곡 순서 보기</a></div>
+            <button type="button" class="rm-ok">했어요</button>
+          </div></div></li>
+        <li class="rm-st"><span class="rm-dot">6</span><div class="rm-card">
+          <button type="button" class="rm-hd"><span><b>스밍 돌리기</b><small>전체반복 ON · 셔플 OFF</small></span><i>›</i></button>
+          <div class="rm-body">
+            <p>하트를 누르고, 재생바는 건드리지 말고 그대로 틀어 두세요.</p>
+            <ul class="rm-notes"><li>음소거는 반영되지 않아요. 최소 볼륨으로 틀어 주세요</li><li>음원 파일을 다운로드했다면 꼭 삭제한 뒤에 돌려 주세요</li><li>안드로이드는 동시에 스밍할 수 있어요</li></ul>
+            <button type="button" class="rm-ok">했어요</button>
+          </div></div></li>
+        <li class="rm-st"><span class="rm-dot">7</span><div class="rm-card">
+          <button type="button" class="rm-hd"><span><b>함께 듣기</b><small>멜론 뮤직웨이브</small></span><i>›</i></button>
+          <div class="rm-body">
+            <p>정국 음원정보팀 채널을 북마크하면 다음부터 바로 들어올 수 있어요.</p>
+            <div class="rm-links"><a href="#melon-wave">뮤직웨이브 가이드</a></div>
+            <button type="button" class="rm-ok">했어요</button>
+          </div></div></li>
+      </ol>
+      <p class="rm-done" id="rmDone" hidden><b>준비 끝!</b> 이제 스밍만 하면 돼요. 오늘 순위는 <a href="streams.html">차트</a>에서 확인해 보세요.</p>
+    </section>
+
+    <section class="g-detail" id="gDetail" hidden></section>
+
+    <section class="g-faqbox" id="gFaq" hidden>
+      <div class="g-faq">
+        <details><summary>이용권은 어디서 사는 게 좋나요?</summary><p>한 곳만 고른다면 멜론이에요. 반영되는 곳이 가장 많거든요. 여유가 있을 때 어떤 순서로 늘리면 좋은지는 <a href="#">시작하기</a> 탭에 정리해 뒀어요.</p></details>
+        <details><summary>다운총공이 뭐예요?</summary><p>정해진 시간에 다 함께 곡을 구매해서 내려받는 활동이에요. 다운로드 수가 집계에 들어가는 사이트에서 순위를 끌어올릴 때 해요. 일정이 잡히면 공지로 알려 드릴게요.</p></details>
+        <details><summary>안드로이드 폰으로 여러 앱을 동시에 틀 수 있나요?</summary><div class="g-faq-a"><p>갤럭시(삼성) 폰이라면 가능해요.</p><ol>
+          <li>갤럭시 스토어에서 <b>사운드어시스턴트</b>를 받아요.</li>
+          <li>앱 안의 <b>멀티사운드</b>에서 "모든 앱" 항목을 켜요.</li>
+          <li><b>앱 소리 분리 재생</b>을 켜고, 동시에 틀 음원 앱을 골라요.</li>
+          <li>멜론은 설정 › 고급에서 <b>오디오포커스</b>도 켜 주세요.</li></ol></div></details>
+        <details><summary>뮤직비디오 조회수는 어떻게 올리나요?</summary><div class="g-faq-a"><p>아래만 지켜도 집계에서 빠지는 일을 줄일 수 있어요.</p><ul>
+          <li>로그인한 상태로 보기 (좋아요·댓글도 남기면 더 좋아요)</li>
+          <li>화질은 720p 이상, 소리는 끄지 않고 절반 이상</li>
+          <li>재생 속도는 보통으로</li>
+          <li>시크릿 창과 자동재생은 쓰지 않기</li>
+          <li>광고는 끝까지 두고, 재생바는 되도록 건드리지 않기</li></ul></div></details>
+        <details><summary>스밍리스트는 직접 만들어야 하나요?</summary><p>아니요. <a href="#stream">스밍리스트</a> 탭의 곡 순서를 그대로 쓰거나, <a href="#oneclick">원클릭</a> 탭에서 한 번에 담으면 돼요. 직접 짜고 싶다면 타이틀곡이 너무 몰리지 않게 사이사이에 다른 곡을 섞어 주세요.</p></details>
+      </div>
+    </section>
+ 
+    <section class="g-stream" id="gStream" hidden>
+      <div class="sl-card">
+        <div class="sl-meta">          <p class="sl-label"><span>STREAMING LIST</span><span class="sl-total" id="slTotal">TOTAL 0:00</span></p>
+
+          <div class="sl-alert" role="note">
+            <span>전체반복 <b>ON</b></span>
+            <span>랜덤재생 <b>OFF</b></span>
+            <span>AAC+ <b>ON</b></span>
+          </div>
+        </div>
+        <div class="sl-cover">
+          <div class="sl-cv"><img src="image/prankstar.jpg" alt="Code Kunst - Prankstar 앨범 표지" onerror="this.remove()"></div>
+          <small>표지: Code Kunst - Prankstar</small>
+        </div>
+        <div class="sl-body">
+          <span class="sl-shape s1"></span><span class="sl-shape s2"></span><span class="sl-shape s3"></span><span class="sl-shape s5"></span><span class="sl-shape s6"></span><span class="sl-shape s4"></span><span class="sl-shape s7"></span>
+
+          <ol class="sl-list">
+            <li class="hit"><span class="tt">Love is Blind (Feat. Jung Kook of BTS) <em>TITLE</em></span></li>
+          </ol>
+
+        </div>
+
+        <p class="sl-big">Love is Blind</p>
+      </div>
+
+      <ul class="sl-note">
+        <li>내려받은 파일(MP3, FLAC)로 재생하면 <b>집계되지 않아요.</b> 내려받은 뒤에는 재생목록에서 곡이 스트리밍으로 재생되는지 확인해 주세요.</li>
+        <li>1분 미리듣기는 <b>차트에 반영되지 않아요.</b> 이용권 결제가 필요해요.</li>
+      </ul>
+
+      <div class="sl-gos">
+        <a class="sl-go" href="#oneclick">원클릭으로 담기 ›</a>
+        <a class="sl-go sub" href="#melon-wave">뮤직웨이브로 함께 듣기 ›</a>
+      </div>
+    </section>
+
+    <section class="g-oc" id="gOneClick" hidden></section>
+
+  </main>
+  <footer class="site-foot">
+    <p>ⓒ 2026 정국 음원정보팀. All rights reserved.</p>
+    <p>본 사이트는 비영리 팬 사이트이며, 아티스트 관련 콘텐츠의 권리는 각 권리자에게 있습니다.</p>
+  </footer>
+
+  <script src="guide-data.js?v=30"></script>
+  <script src="guide.js?v=39"></script>
+  <script>
+    (function () {
+      var sec = 0;
+      document.querySelectorAll('.sl-list .tm').forEach(function (e) {
+        var p = e.textContent.trim().split(':');
+        sec += (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+      });
+      var m = Math.floor(sec / 60), s = sec % 60;
+      var t = document.getElementById('slTotal');
+      if (t) { if (sec) t.textContent = 'TOTAL ' + m + ':' + (s < 10 ? '0' : '') + s; else t.hidden = true; }
+    })();
+  </script>
+  <script>
+  (function () {
+    var card = document.querySelector('.sl-card'), list = card && card.querySelector('.sl-body > .sl-list');
+    if (!list) return;
+    var shapes = card.querySelectorAll('.sl-shape');
+    shapes.forEach(function (s) {
+      var c = list.cloneNode(true);
+      c.classList.add('sl-sharp'); c.setAttribute('aria-hidden', 'true');
+      s.appendChild(c);
+    });
+    function fit() {
+      shapes.forEach(function (s) {
+        var c = s.firstElementChild;
+        c.style.width = list.offsetWidth + 'px';
+        c.style.left = (list.offsetLeft - s.offsetLeft) + 'px';
+        c.style.top = (list.offsetTop - s.offsetTop) + 'px';
+      });
+    }
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(card); else window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+  <script>
+  (function () {
+    var KEY = "guideRoadmap", st = [].slice.call(document.querySelectorAll(".rm-st"));
+    if (!st.length) return;
+    var done = st.map(function () { return 0; });
+    try { var v = JSON.parse(localStorage.getItem(KEY) || "[]"); if (v.length === done.length) done = v; } catch (e) {}
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+    function draw() {
+      var n = done.filter(Boolean).length, nx = done.indexOf(0);
+      st.forEach(function (e, i) {
+        e.classList.toggle("dn", !!done[i]); e.classList.toggle("nx", i === nx);
+        e.querySelector(".rm-dot").textContent = done[i] ? "✓" : i + 1;
+        e.querySelector(".rm-ok").textContent = done[i] ? "다시 하기" : "했어요";
+      });
+      document.getElementById("rmBar").style.width = (n / st.length * 100) + "%";
+      document.getElementById("rmCnt").textContent = st.length + "단계 중 " + n + "단계 완료";
+      document.getElementById("rmDone").hidden = n !== st.length;
+    }
+    function openOnly(k) { st.forEach(function (e, i) { e.classList.toggle("op", i === k); }); }
+    st.forEach(function (e, i) {
+      e.querySelector(".rm-hd").addEventListener("click", function () { e.classList.toggle("op"); });
+      e.querySelector(".rm-ok").addEventListener("click", function () {
+        done[i] = done[i] ? 0 : 1; save();
+        if (done[i]) openOnly(done.indexOf(0));
+        draw();
+      });
+    });
+    document.getElementById("rmReset").addEventListener("click", function () { done = done.map(function () { return 0; }); save(); openOnly(-1); draw(); });
+    draw(); openOnly(0);
+
+    var BK = "guideRoadmapBack", bar = document.createElement("a");
+    bar.className = "rm-back"; bar.href = "#"; bar.hidden = true;
+    var anchor = document.getElementById("gSvc") || document.getElementById("gTabs");
+    anchor.parentNode.insertBefore(bar, anchor.nextSibling);
+    function getBack() { try { return sessionStorage.getItem(BK); } catch (e) { return null; } }
+    function setBack(v) { try { if (v == null) sessionStorage.removeItem(BK); else sessionStorage.setItem(BK, v); } catch (e) {} }
+    st.forEach(function (e, i) {
+      [].forEach.call(e.querySelectorAll(".rm-links a"), function (a) { a.addEventListener("click", function () { setBack(String(i)); }); });
+    });
+    function syncBack() {
+      var b = getBack(), onStart = !location.hash || location.hash === "#";
+      if (b == null) { bar.hidden = true; return; }
+      if (onStart) {
+        bar.hidden = true; setBack(null);
+        openOnly(+b); var el = st[+b]; if (el) setTimeout(function () { el.scrollIntoView({ block: "center" }); }, 0);
+      } else {
+        bar.hidden = false; bar.innerHTML = '<span class="ar">‹</span><span>스밍 준비 <b>' + (+b + 1) + "단계</b>로 돌아가기</span>";
+      }
+    }
+    window.addEventListener("hashchange", syncBack); syncBack();
+  })();
+  </script>
+  <script src="tabbar.js?v=1" defer></script>
+  <script data-goatcounter="https://0901hz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

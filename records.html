@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>기록 - 정국 음원정보팀</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="records.css?v=8">
+  <link rel="stylesheet" href="records-list.css?v=14">
+  <link rel="stylesheet" href="theme-v2.css?v=3">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <a class="logo" href="index.html">정국 음원정보팀</a>
+    </div>
+    <nav>
+      <a href="index.html">홈<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg></a>
+      <a href="guide.html">스밍준비<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12z"/><path d="M19 16h-12a2 2 0 0 0 -2 2"/><path d="M9 8h6"/></svg></a>
+      <a href="streams.html">차트<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/></svg></a>
+      <a href="videos.html">유튜브<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13 -8z"/></svg></a>
+      <a href="albums.html">앨범<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M7 12a5 5 0 0 1 5 -5"/><path d="M12 17a5 5 0 0 0 5 -5"/></svg></a>
+      <a href="stages.html">무대<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12.9a5 5 0 1 0 -3.902 -3.9"/><path d="M15 12.9l-3.902 -3.899l-7.513 8.584a2 2 0 1 0 2.827 2.83l8.588 -7.515z"/></svg></a>
+      <a href="records.html" class="on">기록<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21l8 0"/><path d="M12 17l0 4"/><path d="M7 4l10 0"/><path d="M17 4v8a5 5 0 0 1 -10 0v-8"/><path d="M3 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></svg></a>
+    </nav>
+  </header>
+
+  <main class="sub-page">
+    <div class="gh">
+      <div class="gh-l">
+        <h1 id="recTitle">기록</h1>
+        <p id="recSub"></p>
+      </div>
+      <div class="gh-r">
+        <div class="gh-btns">
+          <a class="gb" id="recBack" href="#" hidden>‹ 목록으로</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="gt" id="recTabs" role="group" aria-label="분류"></div>
+    <div class="gt gt-svc" id="recSubs" role="group" aria-label="안쪽 분류" hidden></div>
+
+    <section class="rh" id="recHi" aria-label="대표 기록">
+      <a class="rh-card" href="records.html#record-guinness"><h3>10억 스트리밍까지<br><em>109일</em> 걸렸어요</h3><div class="rh-cv"><img src="image/SEVEN.jpg" alt="" onerror="this.remove()"><svg class="rh-seal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#141416"/><g fill="#e3c27a"><ellipse cx="31.2" cy="85.3" rx="2.6" ry="6" transform="rotate(93 31.2 85.3)"/><ellipse cx="22.2" cy="78.8" rx="2.6" ry="6" transform="rotate(109 22.2 78.8)"/><ellipse cx="15.4" cy="70.0" rx="2.6" ry="6" transform="rotate(125 15.4 70.0)"/><ellipse cx="11.2" cy="59.7" rx="2.6" ry="6" transform="rotate(141 11.2 59.7)"/><ellipse cx="10.0" cy="48.6" rx="2.6" ry="6" transform="rotate(157 10.0 48.6)"/><ellipse cx="12.0" cy="37.6" rx="2.6" ry="6" transform="rotate(173 12.0 37.6)"/><ellipse cx="16.8" cy="27.6" rx="2.6" ry="6" transform="rotate(189 16.8 27.6)"/><ellipse cx="24.3" cy="19.4" rx="2.6" ry="6" transform="rotate(205 24.3 19.4)"/><ellipse cx="68.8" cy="85.3" rx="2.6" ry="6" transform="rotate(87 68.8 85.3)"/><ellipse cx="77.8" cy="78.8" rx="2.6" ry="6" transform="rotate(71 77.8 78.8)"/><ellipse cx="84.6" cy="70.0" rx="2.6" ry="6" transform="rotate(55 84.6 70.0)"/><ellipse cx="88.8" cy="59.7" rx="2.6" ry="6" transform="rotate(39 88.8 59.7)"/><ellipse cx="90.0" cy="48.6" rx="2.6" ry="6" transform="rotate(23 90.0 48.6)"/><ellipse cx="88.0" cy="37.6" rx="2.6" ry="6" transform="rotate(7 88.0 37.6)"/><ellipse cx="83.2" cy="27.6" rx="2.6" ry="6" transform="rotate(-9 83.2 27.6)"/><ellipse cx="75.7" cy="19.4" rx="2.6" ry="6" transform="rotate(-25 75.7 19.4)"/><path d="M31.2 85.3 A40 40 0 0 1 24.3 19.4" fill="none" stroke="#e3c27a" stroke-width="1"/><path d="M68.8 85.3 A40 40 0 0 0 75.7 19.4" fill="none" stroke="#e3c27a" stroke-width="1"/></g><text x="50" y="59" text-anchor="middle" font-size="26" font-weight="800" fill="#f1d58f" class="cn">1B</text></svg></div><p class="rh-nm">Seven (feat. Latto)</p><p class="rh-sub">스포티파이 · 남성 솔로 최단</p></a>
+      <a class="rh-card" href="records.html#record-guinness"><h3>1억 스트리밍까지<br><em>8일</em> 걸렸어요</h3><div class="rh-cv"><img src="image/SEVEN.jpg" alt="" onerror="this.remove()"><svg class="rh-seal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#141416"/><g fill="#e3c27a"><ellipse cx="31.2" cy="85.3" rx="2.6" ry="6" transform="rotate(93 31.2 85.3)"/><ellipse cx="22.2" cy="78.8" rx="2.6" ry="6" transform="rotate(109 22.2 78.8)"/><ellipse cx="15.4" cy="70.0" rx="2.6" ry="6" transform="rotate(125 15.4 70.0)"/><ellipse cx="11.2" cy="59.7" rx="2.6" ry="6" transform="rotate(141 11.2 59.7)"/><ellipse cx="10.0" cy="48.6" rx="2.6" ry="6" transform="rotate(157 10.0 48.6)"/><ellipse cx="12.0" cy="37.6" rx="2.6" ry="6" transform="rotate(173 12.0 37.6)"/><ellipse cx="16.8" cy="27.6" rx="2.6" ry="6" transform="rotate(189 16.8 27.6)"/><ellipse cx="24.3" cy="19.4" rx="2.6" ry="6" transform="rotate(205 24.3 19.4)"/><ellipse cx="68.8" cy="85.3" rx="2.6" ry="6" transform="rotate(87 68.8 85.3)"/><ellipse cx="77.8" cy="78.8" rx="2.6" ry="6" transform="rotate(71 77.8 78.8)"/><ellipse cx="84.6" cy="70.0" rx="2.6" ry="6" transform="rotate(55 84.6 70.0)"/><ellipse cx="88.8" cy="59.7" rx="2.6" ry="6" transform="rotate(39 88.8 59.7)"/><ellipse cx="90.0" cy="48.6" rx="2.6" ry="6" transform="rotate(23 90.0 48.6)"/><ellipse cx="88.0" cy="37.6" rx="2.6" ry="6" transform="rotate(7 88.0 37.6)"/><ellipse cx="83.2" cy="27.6" rx="2.6" ry="6" transform="rotate(-9 83.2 27.6)"/><ellipse cx="75.7" cy="19.4" rx="2.6" ry="6" transform="rotate(-25 75.7 19.4)"/><path d="M31.2 85.3 A40 40 0 0 1 24.3 19.4" fill="none" stroke="#e3c27a" stroke-width="1"/><path d="M68.8 85.3 A40 40 0 0 0 75.7 19.4" fill="none" stroke="#e3c27a" stroke-width="1"/></g><text x="50" y="59" text-anchor="middle" font-size="18" font-weight="800" fill="#f1d58f" class="cn">100M</text></svg></div><p class="rh-nm">Seven (feat. Latto)</p><p class="rh-sub">스포티파이 · 남성 솔로 최단</p></a>
+      <a class="rh-card" href="records.html#chart-billboard"><h3>빌보드 Hot 100<br><em>1위</em>로 데뷔했어요</h3><div class="rh-cv"><img src="image/SEVEN.jpg" alt="" onerror="this.remove()"><svg class="rh-seal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#141416"/><g fill="#e3c27a"><ellipse cx="31.2" cy="85.3" rx="2.6" ry="6" transform="rotate(93 31.2 85.3)"/><ellipse cx="22.2" cy="78.8" rx="2.6" ry="6" transform="rotate(109 22.2 78.8)"/><ellipse cx="15.4" cy="70.0" rx="2.6" ry="6" transform="rotate(125 15.4 70.0)"/><ellipse cx="11.2" cy="59.7" rx="2.6" ry="6" transform="rotate(141 11.2 59.7)"/><ellipse cx="10.0" cy="48.6" rx="2.6" ry="6" transform="rotate(157 10.0 48.6)"/><ellipse cx="12.0" cy="37.6" rx="2.6" ry="6" transform="rotate(173 12.0 37.6)"/><ellipse cx="16.8" cy="27.6" rx="2.6" ry="6" transform="rotate(189 16.8 27.6)"/><ellipse cx="24.3" cy="19.4" rx="2.6" ry="6" transform="rotate(205 24.3 19.4)"/><ellipse cx="68.8" cy="85.3" rx="2.6" ry="6" transform="rotate(87 68.8 85.3)"/><ellipse cx="77.8" cy="78.8" rx="2.6" ry="6" transform="rotate(71 77.8 78.8)"/><ellipse cx="84.6" cy="70.0" rx="2.6" ry="6" transform="rotate(55 84.6 70.0)"/><ellipse cx="88.8" cy="59.7" rx="2.6" ry="6" transform="rotate(39 88.8 59.7)"/><ellipse cx="90.0" cy="48.6" rx="2.6" ry="6" transform="rotate(23 90.0 48.6)"/><ellipse cx="88.0" cy="37.6" rx="2.6" ry="6" transform="rotate(7 88.0 37.6)"/><ellipse cx="83.2" cy="27.6" rx="2.6" ry="6" transform="rotate(-9 83.2 27.6)"/><ellipse cx="75.7" cy="19.4" rx="2.6" ry="6" transform="rotate(-25 75.7 19.4)"/><path d="M31.2 85.3 A40 40 0 0 1 24.3 19.4" fill="none" stroke="#e3c27a" stroke-width="1"/><path d="M68.8 85.3 A40 40 0 0 0 75.7 19.4" fill="none" stroke="#e3c27a" stroke-width="1"/></g><text x="50" y="59" text-anchor="middle" font-size="26" font-weight="800" fill="#f1d58f" class="cn">#1</text></svg></div><p class="rh-nm">Seven (feat. Latto)</p><p class="rh-sub">15주 차트인 · 솔로 데뷔곡</p></a>
+      <a class="rh-card" href="records.html#record-guinness"><h3>기네스 세계 기록<br><em>5개</em>를 세웠어요</h3><div class="rh-cv"><img src="image/SEVEN.jpg" alt="" onerror="this.remove()"><svg class="rh-seal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#141416"/><g fill="#e3c27a"><ellipse cx="31.2" cy="85.3" rx="2.6" ry="6" transform="rotate(93 31.2 85.3)"/><ellipse cx="22.2" cy="78.8" rx="2.6" ry="6" transform="rotate(109 22.2 78.8)"/><ellipse cx="15.4" cy="70.0" rx="2.6" ry="6" transform="rotate(125 15.4 70.0)"/><ellipse cx="11.2" cy="59.7" rx="2.6" ry="6" transform="rotate(141 11.2 59.7)"/><ellipse cx="10.0" cy="48.6" rx="2.6" ry="6" transform="rotate(157 10.0 48.6)"/><ellipse cx="12.0" cy="37.6" rx="2.6" ry="6" transform="rotate(173 12.0 37.6)"/><ellipse cx="16.8" cy="27.6" rx="2.6" ry="6" transform="rotate(189 16.8 27.6)"/><ellipse cx="24.3" cy="19.4" rx="2.6" ry="6" transform="rotate(205 24.3 19.4)"/><ellipse cx="68.8" cy="85.3" rx="2.6" ry="6" transform="rotate(87 68.8 85.3)"/><ellipse cx="77.8" cy="78.8" rx="2.6" ry="6" transform="rotate(71 77.8 78.8)"/><ellipse cx="84.6" cy="70.0" rx="2.6" ry="6" transform="rotate(55 84.6 70.0)"/><ellipse cx="88.8" cy="59.7" rx="2.6" ry="6" transform="rotate(39 88.8 59.7)"/><ellipse cx="90.0" cy="48.6" rx="2.6" ry="6" transform="rotate(23 90.0 48.6)"/><ellipse cx="88.0" cy="37.6" rx="2.6" ry="6" transform="rotate(7 88.0 37.6)"/><ellipse cx="83.2" cy="27.6" rx="2.6" ry="6" transform="rotate(-9 83.2 27.6)"/><ellipse cx="75.7" cy="19.4" rx="2.6" ry="6" transform="rotate(-25 75.7 19.4)"/><path d="M31.2 85.3 A40 40 0 0 1 24.3 19.4" fill="none" stroke="#e3c27a" stroke-width="1"/><path d="M68.8 85.3 A40 40 0 0 0 75.7 19.4" fill="none" stroke="#e3c27a" stroke-width="1"/></g><text x="50" y="59" text-anchor="middle" font-size="26" font-weight="800" fill="#f1d58f" class="cn">5</text></svg></div><p class="rh-nm">Seven 4개 · 아티스트 1개</p></a>
+    </section>
+    <section id="recHome"></section>
+    <section id="recCat" class="rl-cat" hidden></section>
+    <section id="recMelon" hidden>
+      <div id="recBox"></div>
+      <p style="margin-top:20px;font-size:12px;color:#8a8a92">한 시간마다 갱신되는 실시간 순위는 <a href="streams.html#melon" style="color:var(--accent)">차트 › 멜론</a>에서 볼 수 있어요.</p>
+    </section>
+  </main>
+  <footer class="site-foot">
+    <p>ⓒ 2026 정국 음원정보팀. All rights reserved.</p>
+    <p>본 사이트는 비영리 팬 사이트이며, 아티스트 관련 콘텐츠의 권리는 각 권리자에게 있습니다.</p>
+  </footer>
+
+  <script src="awards-data.js?v=11"></script>
+  <script src="records-data.js?v=11"></script>
+  <script src="records-list-data.js?v=13"></script>
+  <script src="cert-data.js?v=7"></script>
+  <script src="records.js?v=7"></script>
+  <script src="records-page.js?v=21"></script>
+  <script>
+    (function () {
+      var hi = document.getElementById("recHi"), home = document.getElementById("recHome");
+      if (!hi || !home) return;
+      function sync() { hi.hidden = home.hidden; }
+      new MutationObserver(sync).observe(home, { attributes: true, attributeFilter: ["hidden"] }); sync();
+    })();
+  </script>
+  <script src="tabbar.js?v=1" defer></script>
+  <script data-goatcounter="https://0901hz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

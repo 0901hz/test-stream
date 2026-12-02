@@ -1,0 +1,230 @@
+/* theme-v2.css : 디자인 개선 5단계 (대비 · 포인트 컬러 · 모바일 하단 메뉴 · 시간별 표 · 앨범 격자)
+   모든 페이지에서 다른 css 맨 뒤에 불러와요. 기존 파일은 건드리지 않고 덮어쓰기만 해요.
+   색을 바꾸고 싶으면 아래 :root 의 --gold 만 고치세요. */
+
+:root {
+  --gold: #e8c170;        /* 주목할 순간 전용: 곧 달성 · 최고 순위 · 발매 예정 */
+  --gold-ink: #2a1f08;    /* 골드 위에 올리는 글자색 */
+  --gold-soft: #2b2414;   /* 골드 연한 배경 */
+  --gold-line: #4a3d1c;   /* 골드 연한 테두리 */
+  --dim: #8f8f98;         /* 가장 어두운 보조 글씨 (기존 #5a6678, #626269, #808088 대신) */
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+/* ===== 1단계: 대비 ===== */
+nav a svg { color: var(--dim); }
+.rec-kinds button span { color: var(--dim); }
+.rec-kinds button[aria-pressed="true"] { border-bottom-color: var(--accent); }
+.rec-tb td.nil { color: var(--dim); }
+body .lv-chg.same { color: var(--dim); }
+.rec-tb td.r.best { color: var(--gold); }
+.rec-tb th b .tag { color: var(--gold); border-color: rgba(232, 193, 112, 0.5); }   /* 후발매 */
+
+/* ===== 2단계: 포인트 컬러 (실버 = 기본 UI, 골드 = 주목할 순간) ===== */
+.now-hot { color: var(--gold-ink); background: var(--gold); font-weight: 800; }
+.now-hot.soon { color: var(--gold); background: var(--gold-soft); border: 1px solid var(--gold-line); }
+.now-bar i { background: var(--gold); }
+.now-new { color: var(--gold); }
+
+.v-badge { color: var(--gold-ink); background: var(--gold); }
+.v-badge.soon { color: var(--gold); background: var(--gold-soft); border: 1px solid var(--gold-line); }
+.v-bar i { background: var(--gold); }
+.v-card.soon { border-color: var(--gold-line); }
+
+/* ===== 3단계: 모바일 하단 탭 바 (tabbar.js 가 만들어요) ===== */
+.tabbar, .tb-sheet { display: none; }
+@media (max-width: 600px) {
+  header nav { display: none !important; }
+  body { padding-bottom: calc(52px + var(--safe-b)); }
+  .tabbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+    display: flex; padding: 3px 4px calc(3px + var(--safe-b));
+    background: #101014; border-top: 1px solid #2a2a31;
+  }
+  .tb-i {
+    position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px;
+    padding: 3px 0; font: inherit; font-size: 11px; font-weight: 600; color: var(--dim);
+    background: none; border: 0; text-decoration: none; cursor: pointer;
+  }
+  .tb-i svg { width: 20px; height: 20px; }
+  .tb-i.on { color: var(--accent2); }
+  .tb-i.on::after { content: ""; position: absolute; bottom: -1px; left: 50%; width: 4px; height: 3px; margin-left: -2px; background: var(--accent2); border-radius: 2px; }
+  .tb-i:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 8px; }
+  .tb-sheet {
+    position: fixed; right: 8px; bottom: calc(58px + var(--safe-b)); z-index: 91;
+    flex-direction: column; min-width: 160px; padding: 6px;
+    background: #18181b; border: 1px solid #2a2a31; border-radius: 12px;
+  }
+  .tb-sheet.open { display: flex; }
+  .tb-sheet a { display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; border-radius: 8px; }
+  .tb-sheet a svg { width: 18px; height: 18px; color: var(--dim); }
+  .tb-sheet a.on { color: var(--accent2); background: rgba(255, 255, 255, 0.06); }
+}
+
+/* ===== 4단계: 시간별 순위 표 (records-live.js 가 만드는 팝업) ===== */
+.dt-box .dt-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 10px; font-size: 12px; color: #a8a8b0; }
+.dt-box .dt-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dt-box .dt-legend i { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; font-style: normal; font-size: 11px; line-height: 1; color: var(--dim); border: 1px solid rgba(255, 255, 255, 0.2); }
+.dt-box .dt-legend i.fz { background: #1d1d22; border: 1px dashed #3a3a42; }
+.dt-box .dt-legend i.best { border: 2px solid var(--gold); }
+
+.dt-box .dt-h .dt-tb tr > :first-child { position: sticky; left: 0; z-index: 1; background: #1b1b1f; border-right: 1px solid var(--accent); }
+.dt-box .dt-tb th.cur { color: #fff; box-shadow: inset 0 -2px 0 var(--accent2); }
+.dt-box .dt-tb td.now { outline: 1px solid var(--accent2); outline-offset: -1px; font-weight: 800; }
+.dt-box .dt-tb td.out { color: var(--dim); }
+.dt-box .dt-tb td.fz, .dt-box .dt-tb th.fz { background: #1d1d22; color: var(--dim); border: 1px dashed #3a3a42; font-weight: 400; }
+.dt-box .dt-tb td.best, .dt-box .dt-vtb td.best { box-shadow: inset 0 0 0 2px var(--gold); }
+
+.dt-vert { display: none; }
+.dt-vtb { width: 100%; border-collapse: collapse; font-size: 13px; text-align: center; }
+.dt-vtb th, .dt-vtb td { padding: 8px 6px; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.dt-vtb thead th { border-top: 0; color: #a8a8b0; font-weight: 600; }
+.dt-vtb thead th.cur { color: #fff; box-shadow: inset 0 -2px 0 var(--accent2); }
+.dt-vtb tbody th { text-align: left; font-weight: 400; color: #a8a8b0; white-space: nowrap; }
+.dt-vtb tbody th em { margin-left: 6px; font-style: normal; font-size: 11px; color: var(--accent2); }
+.dt-vtb td.now { outline: 1px solid var(--accent2); outline-offset: -1px; font-weight: 800; }
+.dt-vtb td.out { color: var(--dim); }
+.dt-vtb tr.fz-sum td { padding: 0; }
+.dt-vtb .fz-t { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 8px 10px; font: inherit; font-size: 12px; color: var(--dim); background: #1d1d22; border: 1px dashed #3a3a42; cursor: pointer; }
+.dt-vtb tr.fz-row td, .dt-vtb tr.fz-row th { background: #1d1d22; color: var(--dim); }
+.dt-vtb.fz-closed tr.fz-row { display: none; }
+@media (max-width: 600px) {
+  .dt-box .dt-h { display: none; }
+  .dt-vert { display: block; }
+}
+
+/* ===== 5단계: 앨범 페이지 (큰 표지 격자 + 연도 구분 + 발매 예정) ===== */
+/* 앨범 크기는 style.css 의 목록형(표지 96px) 그대로 써요. 여기선 연도 구분과 발매 예정만 꾸며요. */
+.albums.al-list .al-year { grid-column: 1 / -1; margin: 10px 0 0; padding-bottom: 6px; font-size: 13px; font-weight: 700; color: #a8a8b0; border-bottom: 1px solid var(--line); }
+.albums.al-list .al-year:first-child { margin-top: 0; }
+.albums.al-list .al-year.up { color: var(--gold); }
+
+.albums.al-list .card.up { cursor: default; }
+.albums.al-list .up-ph { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; color: var(--gold); background: #1c1810; border: 1px dashed var(--gold); border-radius: 4px; }
+.albums.al-list .up-ph svg { width: 28px; height: 28px; }
+.albums.al-list .up-d { position: absolute; top: 8px; left: 8px; padding: 1px 7px; font-size: 11px; font-weight: 800; color: var(--gold-ink); background: var(--gold); border-radius: 5px; }
+
+
+/* 폰 시간별 순위: 날짜 알약 + 8칸×3줄 격자 (records-live.js) */
+.hg-pills { display: flex; gap: 6px; margin: 0 0 10px; }
+.hg-pill { flex: 1; padding: 6px 0; font: inherit; font-size: 12px; color: #a8a8b0; background: none; border: 1px solid #3a3a42; border-radius: 99px; cursor: pointer; }
+.hg-pill.on { font-weight: 700; color: #141416; background: var(--accent2); border-color: var(--accent2); }
+.hg { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; }
+.hg[hidden] { display: none; }
+.hc { padding: 3px 0 4px; text-align: center; background: #26262a; border-radius: 5px; }
+.hc small { display: block; font-size: 10.5px; line-height: 1.2; color: var(--dim); }
+.hc b { display: block; font-size: 13px; line-height: 1.3; font-weight: 600; color: #e8ecf5; }
+.hc.r1 { background: #f5e84a; } .hc.r2 { background: #f2b840; } .hc.r3 { background: #e9cfa0; } .hc.r4 { background: #4a4a52; }
+.hc.r1 b, .hc.r2 b, .hc.r3 b, .hc.r1 small, .hc.r2 small, .hc.r3 small { color: #222; }
+.hc.out b { color: var(--dim); }
+.hc.fz { background: #1d1d22; outline: 1px dashed #3a3a42; outline-offset: -1px; }
+.hc.fz b, .hc.fz small { color: var(--dim); }
+.hc.best { box-shadow: inset 0 0 0 2px var(--gold); }
+.hc.now { outline: 2px solid var(--accent2); outline-offset: -2px; }
+
+/* 알약 표시는 모두 골드 테두리 (대상 · 트리플 크라운 · 자격 획득 · 앨범 · 후발매) */
+.rl-badge { color: var(--gold); background: none; border: 1px solid rgba(232, 193, 112, 0.5); }
+.ct-row h4 em.el, .ct-row h4 em.al { color: var(--gold); border-color: rgba(232, 193, 112, 0.5); }
+#recSubs a .ext { display: inline; margin-left: 3px; font-size: 12px; font-weight: 400; color: var(--dim); }
+
+/* 폰 홈 줄(앨범·기록·공연): 공연은 오른쪽 흐림을 빼서 다음 카드가 보이게 + 줄마다 아래 점 표시 */
+.lane-dots { display: none; }
+@media (max-width: 600px) {
+  .concerts-wrap::after { display: none; }
+  .concerts { padding-right: 0; }
+  .lane-dots { display: flex; justify-content: center; gap: 5px; margin: 6px 0 0; }
+  .lane-dots[hidden] { display: none; }
+  .lane-dots i { width: 5px; height: 5px; background: #3a3a42; border-radius: 50%; transition: width 0.2s, background 0.2s; }
+  .lane-dots i.on { width: 14px; background: var(--accent2); border-radius: 3px; }
+  .rh-dots { margin: -18px 0 24px; }
+
+  /* 홈 도장 · 공연 카드 조금 작게 */
+  .awards .stamp.home { flex-basis: 118px; }
+  .stamp svg { max-width: 104px; }
+  .stamp h3 { font-size: 13px; }
+  .stamp p { font-size: 11px; }
+  .tk { flex-basis: 100px; }
+  .ticket { padding: 20px 8px 14px; }
+  .ticket h3 { font-size: 12.5px; }
+  .t-info div { padding: 8px 0; }
+  .t-info dt { font-size: 9.5px; }
+  .t-info dd { font-size: 11px; }
+
+  /* 기록 줄: 폰에서도 숫자 | 내용 나란히 */
+  .rl-row { grid-template-columns: 84px minmax(0, 1fr); gap: 2px 12px; padding: 12px 14px; }
+  .rl-val { font-size: 20px; }
+  .rl-val.sm { font-size: 12.5px; }
+  .rl-date { grid-column: 2; }
+}
+
+/* 폰 시간별 격자: 어제 같은 시간 대비 */
+.hc u { display: block; font-size: 9.5px; line-height: 1.1; font-weight: 700; text-decoration: none; color: var(--dim); }
+.hc u.up { color: #ff6b6b; } .hc u.dn { color: #6fb1ff; } .hc u.nw { color: var(--gold); }
+.hc.r1 u, .hc.r2 u, .hc.r3 u { color: #555; }
+.hc.r1 u.up, .hc.r2 u.up, .hc.r3 u.up { color: #c0392b; }
+.hc.r1 u.dn, .hc.r2 u.dn, .hc.r3 u.dn { color: #1f5fa8; }
+.hc.r1 u.nw, .hc.r2 u.nw, .hc.r3 u.nw { color: #7a5200; }
+
+/* 대상은 칠한 골드 알약 */
+.rl-badge.big { color: var(--gold-ink); background: var(--gold); border-color: var(--gold); }
+
+/* 누르는 곳이 티 나게: 시작하기 바로가기 버튼, 기록 "자세히 ›" 흰 글씨 */
+.rm-links a { color: var(--text); background: var(--surface); border-color: #4a4a52; }
+.rm-links a::after { content: " ›"; color: var(--dim); }
+.rv-more { font-size: 13px; color: var(--text); }
+
+.hg-note { margin: 8px 0 0; font-size: 11px; color: var(--dim); }
+.rl-go { display: block; margin: 10px 0 0; padding: 12px 14px; font-size: 13.5px; color: var(--text); text-align: center; text-decoration: none; background: var(--surface); border: 1px solid #3a3a42; border-radius: 12px; }
+.rl-go:hover { border-color: var(--accent); }
+
+/* PC 시간별 표: 옆으로 밀지 않고 한 번에 다 보이게 (24칸을 좁게) + 스크롤바는 얇고 어둡게 */
+@media (min-width: 601px) {
+  .dt-box .dt-h .dt-tb { min-width: 0; }
+  .dt-box .dt-h .dt-tb th, .dt-box .dt-h .dt-tb td { padding: 5px 0; font-size: 11.5px; }
+  .dt-box .dt-h .dt-tb tr > :first-child { width: 46px; }
+}
+.dt-box .dt-scroll { scrollbar-width: thin; scrollbar-color: #3a3a42 transparent; }
+.dt-box .dt-scroll::-webkit-scrollbar { height: 6px; }
+.dt-box .dt-scroll::-webkit-scrollbar-track { background: transparent; }
+.dt-box .dt-scroll::-webkit-scrollbar-thumb { background: #3a3a42; border-radius: 3px; }
+.rl-src { margin: 4px 2px 10px; font-size: 12px; color: var(--dim); }
+
+/* 시간별 추이: 비교 날짜 고르기 (알약 · 표 날짜) */
+.dt-cp { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; }
+.dt-cp small { margin-right: 2px; font-size: 12px; color: var(--dim); }
+.dt-cp button { padding: 4px 11px; font: inherit; font-size: 12px; color: #a8a8b0; background: none; border: 1px solid #3a3a42; border-radius: 99px; cursor: pointer; }
+.dt-cp button.on { font-weight: 700; color: #141416; background: var(--accent2); border-color: var(--accent2); }
+.dt-box .dt-tb th.dt-pick { cursor: pointer; }
+.dt-box .dt-tb th.dt-pick:hover { color: #fff; }
+.dt-box .dt-tb th.dt-pick.today { color: #fff; }
+/* 비교 중인 날짜: 칠하지 않고 왼쪽 은색 막대 + 글자만 밝게 */
+.dt-box .dt-h .dt-tb tr.sel > th.dt-pick { color: #fff; background: #26262a; box-shadow: inset 3px 0 0 var(--accent2); }
+/* 팝업 세로 스크롤바도 얇고 어둡게 */
+.dt-box { scrollbar-width: thin; scrollbar-color: #3a3a42 transparent; }
+.dt-box::-webkit-scrollbar { width: 6px; }
+.dt-box::-webkit-scrollbar-track { background: transparent; }
+.dt-box::-webkit-scrollbar-thumb { background: #3a3a42; border-radius: 3px; }
+/* 폰: 날짜 알약 8개는 옆으로 밀어요 */
+.hg-pills { overflow-x: auto; scrollbar-width: none; }
+.hg-pills::-webkit-scrollbar { display: none; }
+.hg-pill { flex: 0 0 auto; padding: 6px 12px; }
+
+/* ===== 2026-11-29 정리 ===== */
+/* 기록 줄 왼쪽 큰 숫자: 푸른 회색 */
+.rl-val { color: #aab6c6; }
+/* 무대 헤드라이너: 금색 테두리 알약 */
+.sg-main h3 em { color: var(--gold); background: none; border: 1px solid rgba(232, 193, 112, 0.5); }
+/* 멜론 상세: 비교 줄은 안내만, 바로 아래 오늘 · 비교 날짜 범례 */
+.dt-cp span { font-size: 12px; color: var(--dim); }
+#dtChart .dt-lg { margin: 0 0 6px; }
+/* 팝업(앨범·기록·무대 뒷면): 작게 + 유리 재질 */
+.fl .bk.ticket { background: linear-gradient(150deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04)), rgba(24, 24, 27, 0.55); backdrop-filter: blur(24px) saturate(140%); -webkit-backdrop-filter: blur(24px) saturate(140%); }
+.fl .bk.ticket { padding: 26px 20px 22px; }
+.fl .bk.ticket .tt { font-size: 17px; }
+.fl .bk.ticket .tth { width: 52px; height: 52px; }
+/* 홈 폰: 줄 아래 점 간격을 앨범 줄에 맞추고, 기록-무대 사이 여백 줄이기, 무대 카드 DATE·VENUE 간격 좁히기 */
+@media (max-width: 600px) {
+  .awards { padding-bottom: 24px; }
+  .concerts { padding-top: 36px; padding-bottom: 24px; }
+  .t-info div { padding: 2px 0; margin-bottom: 2px; }
+}

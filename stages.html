@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>무대 - 정국 음원정보팀</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="stages.css?v=1">
+  <link rel="stylesheet" href="theme-v2.css?v=3">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <a class="logo" href="index.html">정국 음원정보팀</a>
+    </div>
+    <nav>
+      <a href="index.html">홈<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg></a>
+      <a href="guide.html">스밍준비<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12z"/><path d="M19 16h-12a2 2 0 0 0 -2 2"/><path d="M9 8h6"/></svg></a>
+      <a href="streams.html">차트<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/></svg></a>
+      <a href="videos.html">유튜브<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13 -8z"/></svg></a>
+      <a href="albums.html">앨범<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M7 12a5 5 0 0 1 5 -5"/><path d="M12 17a5 5 0 0 0 5 -5"/></svg></a>
+      <a href="stages.html" class="on">무대<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12.9a5 5 0 1 0 -3.902 -3.9"/><path d="M15 12.9l-3.902 -3.899l-7.513 8.584a2 2 0 1 0 2.827 2.83l8.588 -7.515z"/></svg></a>
+      <a href="records.html">기록<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21l8 0"/><path d="M12 17l0 4"/><path d="M7 4l10 0"/><path d="M17 4v8a5 5 0 0 1 -10 0v-8"/><path d="M3 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></svg></a>
+    </nav>
+  </header>
+
+  <main class="sub-page">
+    <div class="gh">
+      <div class="gh-l">
+        <h1>무대</h1>
+        <p>음악방송부터 해외 무대, 공연까지 날짜순으로 모았어요. 영상을 누르면 유튜브에서 열려요.</p>
+      </div>
+    </div>
+
+    <div class="gt" id="stageTabs" role="group" aria-label="무대 종류"></div>
+    <div class="sg-list" id="stageList"></div>
+  </main>
+  <footer class="site-foot">
+    <p>ⓒ 2026 정국 음원정보팀. All rights reserved.</p>
+    <p>본 사이트는 비영리 팬 사이트이며, 아티스트 관련 콘텐츠의 권리는 각 권리자에게 있습니다.</p>
+  </footer>
+
+  <script src="stage-data.js?v=2"></script>
+  <script src="stages.js?v=2"></script>
+  <script src="tabbar.js?v=1" defer></script>
+  <script data-goatcounter="https://0901hz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

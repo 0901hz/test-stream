@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>멜론 캐시 충전 · 정국 음원정보팀</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="theme-v2.css?v=3">
+  <style>
+    .mc-wrap { max-width: 360px; margin: 0 auto; }
+    .mc-title { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding-left: 10px;
+      font-size: 17px; border-left: 3px solid var(--accent); }
+    .mc-title span { font-size: 16px; }
+    .mc-lead { margin: 0 0 12px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .mc-steps { list-style: none; margin: 0 0 12px; padding: 2px 14px; background: var(--surface); border-radius: 10px; }
+    .mc-steps li { display: flex; align-items: center; gap: 10px; padding: 11px 0; font-size: 13px; border-bottom: 1px solid var(--line); }
+    .mc-steps li:last-child { border-bottom: 0; }
+    .mc-steps b { flex: none; width: 20px; height: 20px; line-height: 20px; text-align: center; font-size: 11px;
+      font-weight: 500; color: var(--accent2); background: var(--line); border-radius: 50%; }
+    .mc-btn { display: block; width: 100%; padding: 11px; font: inherit; font-size: 14px; font-weight: 700;
+      text-align: center; text-decoration: none; color: #0b0b0d; background: var(--accent2);
+      border: 0; border-radius: 9px; cursor: pointer; }
+    .mc-btn:active { opacity: .85; }
+    .mc-note { margin: 9px 0 14px; text-align: center; font-size: 12px; color: var(--dim, #8f8f98); }
+    .mc-help { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px;
+      font-size: 12px; color: var(--muted); background: var(--surface); border-radius: 10px; }
+    .mc-help span a { color: var(--accent2); text-decoration: underline; white-space: nowrap; }
+    .mc-pc { display: none; margin-top: 10px; padding: 10px 14px; font-size: 12px; color: var(--muted);
+      background: var(--surface); border-radius: 10px; }
+    .mc-sub { display: block; margin-top: 12px; font-size: 12px; color: var(--muted); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <a class="logo" href="index.html">정국 음원정보팀</a>
+    </div>
+
+    <nav>
+      <a href="index.html">홈<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg></a>
+      <a href="guide.html" class="on">스밍준비<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12z"/><path d="M19 16h-12a2 2 0 0 0 -2 2"/><path d="M9 8h6"/></svg></a>
+      <a href="streams.html">차트<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/></svg></a>
+      <a href="videos.html">유튜브<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13 -8z"/></svg></a>
+      <a href="albums.html">앨범<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M7 12a5 5 0 0 1 5 -5"/><path d="M12 17a5 5 0 0 0 5 -5"/></svg></a>
+      <a href="stages.html">무대<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12.9a5 5 0 1 0 -3.902 -3.9"/><path d="M15 12.9l-3.902 -3.899l-7.513 8.584a2 2 0 1 0 2.827 2.83l8.588 -7.515z"/></svg></a>
+      <a href="records.html">기록<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21l8 0"/><path d="M12 17l0 4"/><path d="M7 4l10 0"/><path d="M17 4v8a5 5 0 0 1 -10 0v-8"/><path d="M3 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></svg></a>
+    </nav>
+  </header>
+
+  <main class="sub-page">
+    <div class="mc-wrap">
+      <h1 class="mc-title">멜론 캐시 충전<span>💰</span></h1>
+      <p class="mc-lead">곡을 다운로드하기 전에 캐시를 먼저 채워 두면 편해요.</p>
+
+      <ol class="mc-steps">
+        <li><b>1</b>아래 버튼을 누르면 멜론 앱이 열려요</li>
+        <li><b>2</b>충전할 금액을 고르고 결제해요</li>
+      </ol>
+
+      <a id="open" class="mc-btn" href="#">멜론 앱에서 캐시 충전하기</a>
+      <p class="mc-note">스밍만 한다면 충전하지 않아도 돼요</p>
+
+      <div class="mc-help">
+        <p style="margin:0">앱이 열리지 않나요?</p>
+        <span><a id="store" href="https://play.google.com/store/apps/details?id=com.iloen.melon" target="_blank" rel="noopener">앱 설치</a> · <a href="https://m2.melon.com/buy/meloncash/charge.htm" target="_blank" rel="noopener">웹으로 충전</a></span>
+      </div>
+      <div class="mc-pc" id="pc">앱 연결은 스마트폰에서만 돼요. 폰에서 이 페이지를 열어 주세요.</div>
+
+      <a class="mc-sub" id="back" href="index.html">← 돌아가기</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var back = document.getElementById('back');
+      var ref = document.referrer;
+      if (ref && ref.indexOf(location.origin) === 0 && history.length > 1) {
+        back.addEventListener('click', function (e) { e.preventDefault(); history.back(); });
+      }
+    })();
+
+    (function () {
+      var APP = 'melonapp://webview?&url=https://m2.melon.com/buy/meloncash/charge.htm';
+      var ua = navigator.userAgent;
+      var android = /Android/i.test(ua);
+      var ios = /iPhone|iPad|iPod/i.test(ua);
+      var btn = document.getElementById('open');
+
+      if (!android && !ios) {
+        document.getElementById('pc').style.display = 'block';
+        btn.style.opacity = '.4';
+        btn.addEventListener('click', function (e) { e.preventDefault(); });
+        return;
+      }
+
+      document.getElementById('store').href = android
+        ? 'https://play.google.com/store/apps/details?id=com.iloen.melon'
+        : 'https://apps.apple.com/kr/app/id415597317';
+
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        location.href = APP;
+      });
+    })();
+  </script>
+  <script src="tabbar.js?v=1" defer></script>
+  <script data-goatcounter="https://0901hz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
