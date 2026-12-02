@@ -50,8 +50,9 @@
     melonCell(el);
   }
 
-  var melonP = fetch("data/melon.json?t=" + Math.floor(Date.now() / 6e5)).then(function (r) { if (!r.ok) throw "nofile"; return r.json(); });
-  var ranksP = fetch("data/ranks.json?t=" + Math.floor(Date.now() / 6e5)).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  var TST = (typeof location !== "undefined" && /[?&]test\b/.test(location.search)) ? ".test" : "";   /* index.html?test 로 열면 테스트 데이터(방탄 등)를 읽어요 */
+  var melonP = fetch("data/melon" + TST + ".json?t=" + Math.floor(Date.now() / 6e5)).then(function (r) { if (!r.ok) throw "nofile"; return r.json(); });
+  var ranksP = fetch("data/ranks" + TST + ".json?t=" + Math.floor(Date.now() / 6e5)).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
 
   Promise.all([melonP, ranksP]).then(function (res) {
     var db = res[0], rk = res[1];
