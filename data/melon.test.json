@@ -1,0 +1,76 @@
+{
+ "since": "2026-12-02 12:57",
+ "checked": "2026-12-02 12:57",
+ "checkedAt": "2026-12-02T03:57:03.265Z",
+ "songs": {
+  "30244931": {
+   "title": "봄날",
+   "artist": "방탄소년단",
+   "album": "YOU NEVER WALK ALONE",
+   "firstSeen": "2026-12-02 12:57",
+   "peak": {
+    "rank": 67,
+    "at": "2026-12-02 12:57"
+   },
+   "img": "https://cdnimg.melon.co.kr/cm/album/images/100/37/969/10037969_500.jpg",
+   "likeCnt": 497498,
+   "rank": 67,
+   "lastSeen": "2026-12-02 12:57",
+   "history": {
+    "2026-12-02 12": 67
+   }
+  },
+  "32872978": {
+   "title": "Dynamite",
+   "artist": "방탄소년단",
+   "album": "Dynamite (DayTime Version)",
+   "firstSeen": "2026-12-02 12:57",
+   "peak": {
+    "rank": 79,
+    "at": "2026-12-02 12:57"
+   },
+   "img": "https://cdnimg.melon.co.kr/cm2/album/images/104/79/150/10479150_20200918102847_500.jpg",
+   "likeCnt": 457346,
+   "rank": 79,
+   "lastSeen": "2026-12-02 12:57",
+   "history": {
+    "2026-12-02 12": 79
+   }
+  },
+  "601555642": {
+   "title": "SWIM",
+   "artist": "방탄소년단",
+   "album": "ARIRANG",
+   "firstSeen": "2026-12-02 12:57",
+   "peak": {
+    "rank": 83,
+    "at": "2026-12-02 12:57"
+   },
+   "img": "https://cdnimg.melon.co.kr/cm2/album/images/129/27/820/12927820_20260320091310_500.jpg",
+   "likeCnt": 65419,
+   "rank": 83,
+   "lastSeen": "2026-12-02 12:57",
+   "history": {
+    "2026-12-02 12": 83
+   }
+  }
+ },
+ "charts": {
+  "hot100": {
+   "periods": {
+    "latest": {}
+   },
+   "at": "2026-12-02 12:57",
+   "history": {}
+  },
+  "week": {
+   "periods": {}
+  },
+  "month": {
+   "periods": {}
+  },
+  "year": {
+   "periods": {}
+  }
+ }
+}
