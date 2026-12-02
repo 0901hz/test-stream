@@ -1,1 +1,25 @@
-
+name: update-melon
+on:
+  schedule:
+    - cron: "47,57 * * * *"   # 10분마다 시도 (GitHub가 예약을 자주 건너뛰어서). 순위가 그대로면 저장 안 해요
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: data-push
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install melona
+      - run: node scripts/update-melon.mjs
+      - run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/melon.json
+          git commit -m "update melon" || exit 0
+          git pull --rebase
+          git push
