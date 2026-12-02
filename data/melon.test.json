@@ -1,7 +1,7 @@
 {
  "since": "2026-12-02 13:06",
- "checked": "2026-12-02 13:06",
- "checkedAt": "2026-12-02T04:06:18.288Z",
+ "checked": "2026-12-02 13:13",
+ "checkedAt": "2026-12-02T04:13:20.331Z",
  "songs": {
   "30244931": {
    "title": "봄날",
@@ -14,10 +14,10 @@
    },
    "img": "https://cdnimg.melon.co.kr/cm/album/images/100/37/969/10037969_500.jpg",
    "likeCnt": 497498,
-   "rank": 68,
+   "rank": null,
    "lastSeen": "2026-12-02 13:06",
    "history": {
-    "2026-12-02 13": 68
+    "2026-12-02 13": null
    },
    "daily": {
     "2026-12-01": 85
@@ -34,13 +34,64 @@
    },
    "img": "https://cdnimg.melon.co.kr/cm2/album/images/104/79/150/10479150_20200918102847_500.jpg",
    "likeCnt": 457346,
-   "rank": 78,
+   "rank": null,
    "lastSeen": "2026-12-02 13:06",
    "history": {
-    "2026-12-02 13": 78
+    "2026-12-02 13": null
    },
    "daily": {
     "2026-12-01": 89
+   }
+  },
+  "37928381": {
+   "title": "LOVE ATTACK",
+   "artist": "RESCENE (리센느)",
+   "album": "SCENEDROME",
+   "firstSeen": "2026-12-02 13:13",
+   "peak": {
+    "rank": 6,
+    "at": "2026-12-02 13:13"
+   },
+   "img": "https://cdnimg.melon.co.kr/cm2/album/images/115/75/849/11575849_20240826152240_500.jpg",
+   "likeCnt": 176571,
+   "rank": 6,
+   "lastSeen": "2026-12-02 13:13",
+   "history": {
+    "2026-12-02 13": 6
+   }
+  },
+  "37928383": {
+   "title": "Pinball",
+   "artist": "RESCENE (리센느)",
+   "album": "SCENEDROME",
+   "firstSeen": "2026-12-02 13:13",
+   "peak": {
+    "rank": 35,
+    "at": "2026-12-02 13:13"
+   },
+   "img": "https://cdnimg.melon.co.kr/cm2/album/images/115/75/849/11575849_20240826152240_500.jpg",
+   "likeCnt": 47964,
+   "rank": 35,
+   "lastSeen": "2026-12-02 13:13",
+   "history": {
+    "2026-12-02 13": 35
+   }
+  },
+  "39231685": {
+   "title": "Deja Vu",
+   "artist": "RESCENE (리센느)",
+   "album": "Dearest",
+   "firstSeen": "2026-12-02 13:13",
+   "peak": {
+    "rank": 10,
+    "at": "2026-12-02 13:13"
+   },
+   "img": "https://cdnimg.melon.co.kr/cm2/album/images/118/75/116/11875116_20250701165641_500.jpg",
+   "likeCnt": 83243,
+   "rank": 10,
+   "lastSeen": "2026-12-02 13:13",
+   "history": {
+    "2026-12-02 13": 10
    }
   },
   "601555642": {
@@ -54,23 +105,198 @@
    },
    "img": "https://cdnimg.melon.co.kr/cm2/album/images/129/27/820/12927820_20260320091310_500.jpg",
    "likeCnt": 65419,
-   "rank": 80,
+   "rank": null,
    "lastSeen": "2026-12-02 13:06",
    "history": {
-    "2026-12-02 13": 80
+    "2026-12-02 13": null
    },
    "daily": {
     "2026-12-01": 94
+   }
+  },
+  "601719493": {
+   "title": "Runaway",
+   "artist": "RESCENE (리센느)",
+   "album": "Runaway",
+   "firstSeen": "2026-12-02 13:13",
+   "peak": {
+    "rank": 22,
+    "at": "2026-12-02 13:13"
+   },
+   "img": "https://cdnimg.melon.co.kr/cm2/album/images/133/12/413/13312413_20260406143448_500.jpg",
+   "likeCnt": 53998,
+   "rank": 22,
+   "lastSeen": "2026-12-02 13:13",
+   "history": {
+    "2026-12-02 13": 22
+   }
+  },
+  "602450078": {
+   "title": "Pretty Girl",
+   "artist": "RESCENE (리센느)",
+   "album": "Pretty Girl - Special Single",
+   "firstSeen": "2026-12-02 13:13",
+   "peak": {
+    "rank": 13,
+    "at": "2026-12-02 13:13"
+   },
+   "img": "https://cdnimg.melon.co.kr/cm2/album/images/137/88/545/13788545_20260707111659_500.jpg",
+   "likeCnt": 85718,
+   "rank": 13,
+   "lastSeen": "2026-12-02 13:13",
+   "history": {
+    "2026-12-02 13": 13
+   }
+  },
+  "603712833": {
+   "title": "Finest Thing",
+   "artist": "RESCENE (리센느)",
+   "album": "PULSE",
+   "firstSeen": "2026-12-02 13:13",
+   "peak": {
+    "rank": 44,
+    "at": "2026-12-02 13:13"
+   },
+   "img": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg",
+   "likeCnt": 37358,
+   "rank": 44,
+   "lastSeen": "2026-12-02 13:13",
+   "history": {
+    "2026-12-02 13": 44
+   }
+  },
+  "603712834": {
+   "title": "With",
+   "artist": "RESCENE (리센느)",
+   "album": "PULSE",
+   "firstSeen": "2026-12-02 13:13",
+   "peak": {
+    "rank": 4,
+    "at": "2026-12-02 13:13"
+   },
+   "img": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg",
+   "likeCnt": 81550,
+   "rank": 4,
+   "lastSeen": "2026-12-02 13:13",
+   "history": {
+    "2026-12-02 13": 4
+   }
+  },
+  "603712835": {
+   "title": "백화요란 (Inside Out)",
+   "artist": "RESCENE (리센느)",
+   "album": "PULSE",
+   "firstSeen": "2026-12-02 13:13",
+   "peak": {
+    "rank": 8,
+    "at": "2026-12-02 13:13"
+   },
+   "img": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg",
+   "likeCnt": 51653,
+   "rank": 8,
+   "lastSeen": "2026-12-02 13:13",
+   "history": {
+    "2026-12-02 13": 8
+   }
+  },
+  "603712836": {
+   "title": "MEME",
+   "artist": "RESCENE (리센느)",
+   "album": "PULSE",
+   "firstSeen": "2026-12-02 13:13",
+   "peak": {
+    "rank": 49,
+    "at": "2026-12-02 13:13"
+   },
+   "img": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg",
+   "likeCnt": 33640,
+   "rank": 49,
+   "lastSeen": "2026-12-02 13:13",
+   "history": {
+    "2026-12-02 13": 49
+   }
+  },
+  "603712837": {
+   "title": "Dragon",
+   "artist": "RESCENE (리센느)",
+   "album": "PULSE",
+   "firstSeen": "2026-12-02 13:13",
+   "peak": {
+    "rank": 54,
+    "at": "2026-12-02 13:13"
+   },
+   "img": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg",
+   "likeCnt": 32747,
+   "rank": 54,
+   "lastSeen": "2026-12-02 13:13",
+   "history": {
+    "2026-12-02 13": 54
    }
   }
  },
  "charts": {
   "hot100": {
    "periods": {
-    "latest": {}
+    "latest": {
+     "603712833": {
+      "rank": 9,
+      "title": "Finest Thing",
+      "artist": "RESCENE&nbsp;(리센느)RESCENE&nbsp;(리센느)",
+      "img": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg/melon/resize/120/quality/80/optimize"
+     },
+     "603712834": {
+      "rank": 1,
+      "title": "With",
+      "artist": "RESCENE&nbsp;(리센느)RESCENE&nbsp;(리센느)",
+      "img": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg/melon/resize/120/quality/80/optimize"
+     },
+     "603712835": {
+      "rank": 4,
+      "title": "백화요란 (Inside Out)",
+      "artist": "RESCENE&nbsp;(리센느)RESCENE&nbsp;(리센느)",
+      "img": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg/melon/resize/120/quality/80/optimize"
+     },
+     "603712836": {
+      "rank": 10,
+      "title": "MEME",
+      "artist": "RESCENE&nbsp;(리센느)RESCENE&nbsp;(리센느)",
+      "img": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg/melon/resize/120/quality/80/optimize"
+     },
+     "603712837": {
+      "rank": 11,
+      "title": "Dragon",
+      "artist": "RESCENE&nbsp;(리센느)RESCENE&nbsp;(리센느)",
+      "img": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg/melon/resize/120/quality/80/optimize"
+     },
+     "604050537": {
+      "rank": 57,
+      "title": "Magic (From &quot;헥스: 마녀왕국&quot;&#x2f;Korean Single Version)",
+      "artist": "RESCENE&nbsp;(리센느)RESCENE&nbsp;(리센느)",
+      "img": "https://cdnimg.melon.co.kr/cm2/album/images/151/93/368/15193368_20261123000410_500.jpg/melon/resize/120/quality/80/optimize"
+     }
+    }
    },
-   "at": "2026-12-02 13:06",
-   "history": {}
+   "at": "2026-12-02 13:13",
+   "history": {
+    "603712833": {
+     "2026-12-02 13": 9
+    },
+    "603712834": {
+     "2026-12-02 13": 1
+    },
+    "603712835": {
+     "2026-12-02 13": 4
+    },
+    "603712836": {
+     "2026-12-02 13": 10
+    },
+    "603712837": {
+     "2026-12-02 13": 11
+    },
+    "604050537": {
+     "2026-12-02 13": 57
+    }
+   }
   },
   "week": {
    "periods": {

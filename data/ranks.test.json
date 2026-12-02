@@ -1,15 +1,184 @@
 {
  "since": "2026-12-02 13:06",
- "checked": "2026-12-02 13:06",
- "checkedAt": "2026-12-02T04:06:22.883Z",
+ "checked": "2026-12-02 13:13",
+ "checkedAt": "2026-12-02T04:13:24.792Z",
  "services": {
   "genie": {
    "name": "지니",
-   "songs": {}
+   "songs": {
+    "107590768": {
+     "firstSeen": "2026-12-02 13:13",
+     "peak": {
+      "rank": 9,
+      "at": "2026-12-02 13:13"
+     },
+     "title": "LOVE ATTACK",
+     "artist": "RESCENE (리센느)",
+     "img": "https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/085/542/577/85542577_1724656614230_1_140x140.JPG/dims/resize/Q_80,0",
+     "rank": 9,
+     "lastSeen": "2026-12-02 13:13",
+     "history": {
+      "2026-12-02 13": 9
+     }
+    },
+    "110778923": {
+     "firstSeen": "2026-12-02 13:13",
+     "peak": {
+      "rank": 18,
+      "at": "2026-12-02 13:13"
+     },
+     "title": "Deja Vu",
+     "artist": "RESCENE (리센느)",
+     "img": "https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/086/460/181/86460181_1751351841053_1_140x140.JPG/dims/resize/Q_80,0",
+     "rank": 18,
+     "lastSeen": "2026-12-02 13:13",
+     "history": {
+      "2026-12-02 13": 18
+     }
+    },
+    "115753952": {
+     "firstSeen": "2026-12-02 13:13",
+     "peak": {
+      "rank": 23,
+      "at": "2026-12-02 13:13"
+     },
+     "title": "Pretty Girl",
+     "artist": "RESCENE (리센느)",
+     "img": "https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/087/826/104/87826104_1782713508473_1_140x140.JPG/dims/resize/Q_80,0",
+     "rank": 23,
+     "lastSeen": "2026-12-02 13:13",
+     "history": {
+      "2026-12-02 13": 23
+     }
+    },
+    "117530641": {
+     "firstSeen": "2026-12-02 13:13",
+     "peak": {
+      "rank": 8,
+      "at": "2026-12-02 13:13"
+     },
+     "title": "With",
+     "artist": "RESCENE (리센느)",
+     "img": "https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/088/360/964/88360964_1793683030966_1_140x140.JPG/dims/resize/Q_80,0",
+     "rank": 8,
+     "lastSeen": "2026-12-02 13:13",
+     "history": {
+      "2026-12-02 13": 8
+     }
+    },
+    "117530642": {
+     "firstSeen": "2026-12-02 13:13",
+     "peak": {
+      "rank": 32,
+      "at": "2026-12-02 13:13"
+     },
+     "title": "백화요란 (Inside Out)",
+     "artist": "RESCENE (리센느)",
+     "img": "https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/088/360/964/88360964_1793683030966_1_140x140.JPG/dims/resize/Q_80,0",
+     "rank": 32,
+     "lastSeen": "2026-12-02 13:13",
+     "history": {
+      "2026-12-02 13": 32
+     }
+    }
+   },
+   "at": "2026-12-02 13:13"
   },
   "flo": {
    "name": "플로",
-   "songs": {}
+   "songs": {
+    "512384615": {
+     "firstSeen": "2026-12-02 13:13",
+     "peak": {
+      "rank": 15,
+      "at": "2026-12-02 13:13"
+     },
+     "title": "LOVE ATTACK",
+     "artist": "RESCENE (리센느)",
+     "img": "https://cdn.music-flo.com/image/v2/album/348/310/28/04/428310348_17ef3214248e8c9b_o.jpg?1724652245498/dims/resize/75x75/quality/90",
+     "rank": 15,
+     "lastSeen": "2026-12-02 13:13",
+     "history": {
+      "2026-12-02 13": 15
+     }
+    },
+    "512384617": {
+     "firstSeen": "2026-12-02 13:13",
+     "peak": {
+      "rank": 96,
+      "at": "2026-12-02 13:13"
+     },
+     "title": "Pinball",
+     "artist": "RESCENE (리센느)",
+     "img": "https://cdn.music-flo.com/image/v2/album/348/310/28/04/428310348_17ef3214248e8c9b_o.jpg?1724652245498/dims/resize/75x75/quality/90",
+     "rank": 96,
+     "lastSeen": "2026-12-02 13:13",
+     "history": {
+      "2026-12-02 13": 96
+     }
+    },
+    "546315173": {
+     "firstSeen": "2026-12-02 13:13",
+     "peak": {
+      "rank": 39,
+      "at": "2026-12-02 13:13"
+     },
+     "title": "Deja Vu",
+     "artist": "RESCENE (리센느)",
+     "img": "https://cdn.music-flo.com/image/v2/album/825/109/40/04/440109825_184e0b4c02532e05_s.jpg?1751349729630/dims/resize/75x75/quality/90",
+     "rank": 39,
+     "lastSeen": "2026-12-02 13:13",
+     "history": {
+      "2026-12-02 13": 39
+     }
+    },
+    "595700972": {
+     "firstSeen": "2026-12-02 13:13",
+     "peak": {
+      "rank": 56,
+      "at": "2026-12-02 13:13"
+     },
+     "title": "Pretty Girl",
+     "artist": "RESCENE (리센느)",
+     "img": "https://cdn.music-flo.com/image/v2/album/947/384/58/04/458384947_18bd776dfa13dbe9_s.jpg?1782712345436/dims/resize/75x75/quality/90",
+     "rank": 56,
+     "lastSeen": "2026-12-02 13:13",
+     "history": {
+      "2026-12-02 13": 56
+     }
+    },
+    "614547418": {
+     "firstSeen": "2026-12-02 13:13",
+     "peak": {
+      "rank": 11,
+      "at": "2026-12-02 13:13"
+     },
+     "title": "With",
+     "artist": "RESCENE (리센느)",
+     "img": "https://cdn.music-flo.com/image/v2/album/312/963/65/04/465963312_18e1f368795e671f_s.jpg?1792981760411/dims/resize/75x75/quality/90",
+     "rank": 11,
+     "lastSeen": "2026-12-02 13:13",
+     "history": {
+      "2026-12-02 13": 11
+     }
+    },
+    "614547419": {
+     "firstSeen": "2026-12-02 13:13",
+     "peak": {
+      "rank": 36,
+      "at": "2026-12-02 13:13"
+     },
+     "title": "백화요란 (Inside Out)",
+     "artist": "RESCENE (리센느)",
+     "img": "https://cdn.music-flo.com/image/v2/album/312/963/65/04/465963312_18e1f368795e671f_s.jpg?1792981760411/dims/resize/75x75/quality/90",
+     "rank": 36,
+     "lastSeen": "2026-12-02 13:13",
+     "history": {
+      "2026-12-02 13": 36
+     }
+    }
+   },
+   "at": "2026-12-02 13:13"
   }
  }
 }
