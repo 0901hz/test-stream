@@ -11,46 +11,106 @@
     box.insertBefore(ann, box.firstChild);
   }
 
-  function topRank(s) {
-    var base = String(s.title || "").replace(/\s+-\s+.*$/, "");
-    var r = ((window.RECORDS || {}).charted || []).filter(function (x) { return x.title === base; })[0];
-    var p = s.peak ? s.peak.rank : null;
-    if (r && r.hot && (p == null || r.hot < p)) return { rank: r.hot, at: "" };
-    return s.peak ? { rank: p, at: s.peak.at } : { rank: "-", at: "" };
+  /* 한 시간 전과 비교한 순위 변동 */
+  function chgOf(h, rank, now) {
+    var ks = Object.keys(h || {}).filter(function (k) { return k.length === 13 && k < now; }).sort();
+    if (!ks.length) return "";
+    var p = h[ks[ks.length - 1]];
+    if (p === null) return '<span class="now-new">NEW</span>';
+    var d = p - rank;
+    return d > 0 ? '<span class="now-up">▲' + d + "</span>" : d < 0 ? '<span class="now-down">▼' + (-d) + "</span>" : '<span class="now-same">–</span>';
   }
-  function change(s, now) {
-    var h = s.history || {}, keys = Object.keys(h).filter(function (k) { return k.length === 13 && k < now; }).sort();
-    if (!keys.length) return "";
-    var p = h[keys[keys.length - 1]];
-    if (p === null) return '<span class="now-new">NEW</span> · ';
-    var d = p - s.rank;
-    return d > 0 ? '<span class="now-up">▲' + d + "</span> · " : d < 0 ? '<span class="now-down">▼' + (-d) + "</span> · " : '<span class="now-same">–</span> · ';
+  /* 멜론 주간·월간에서 가수 이름이 "정국정국"처럼 두 번 오는 경우 한 번만 */
+  function ar(a) { a = String(a == null ? "" : a).replace(/\s+/g, " ").trim(); var d = a.match(/^(.{2,}?)\s*\1$/); return d ? d[1].trim() : a; }
+  /* 다른 사이트 곡과 맞출 때 쓰는 곡 이름: " - Clean Ver." 같은 뒤쪽 · 공백 · 기호를 빼고 비교 */
+  function nkey(t) { return String(t || "").replace(/\s+-\s+.*$/, "").toLowerCase().replace(/[^0-9a-z가-힣]/g, ""); }
+  function thumb(u) {
+    if (!u) return '<span class="nc-th"></span>';
+    var s = String(u);
+    if (s.indexOf("/melon/resize") < 0) s += "/melon/resize/120/quality/80/optimize";
+    return '<img class="nc-th" src="' + esc(s) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">';
   }
-  function melonCell(html) {
-    var a = document.createElement("a");
-    a.className = "now-box"; a.href = "streams.html#melon"; a.innerHTML = html;
-    cells[0].replaceWith(a);
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  var OTHERS = [["genie", "지니"], ["bugs", "벅스"], ["flo", "플로"]];   /* data/ranks.json 이 생기면 칸이 자동으로 붙어요 */
+
+  var melonBox = cells[0], mvBox = cells[1];
+  mvBox.dataset.k = "mv";
+  var grid = box.querySelector(".now-grid");
+
+  function melonCell(el) {
+    el.dataset.k = "melon";
+    var cur = box.querySelector('[data-k="melon"]') || melonBox;
+    cur.replaceWith(el);
+    melonBox = el;
   }
-  fetch("data/melon.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (db) {
-    var now = String(db.checked || "").slice(0, 13);
-    var songs = Object.keys(db.songs || {}).map(function (k) { return db.songs[k]; });
-    var on = songs.filter(function (s) { return s.rank; }).sort(function (a, b) { return a.rank - b.rank; });
-    var lb = '<p class="now-lb"><i class="' + (on.length ? "live" : "") + '"></i>멜론 실시간<em>' + esc(String(db.checked || "").slice(11, 13)) + ":00 기준</em></p>";
-    if (on.length) {
-      var s = on[0];
-      var more = on.slice(1);
-      melonCell(lb +
-        '<div class="now-row"><span class="now-big">' + s.rank + "<small>위</small></span>" +
-        '<div class="now-t"><b>' + esc(s.title) + "</b><span>" + change(s, now) + "최고 " + topRank(s).rank + "위</span></div></div>" +
-        (more.length ? '<p class="now-sub2">그 외 ' + more.length + "곡 진입 ›</p>" : ""));
-    } else {
-      var best = songs.filter(function (s) { return s.peak; }).sort(function (a, b) { return a.peak.rank - b.peak.rank; })[0];
-      melonCell(lb +
-        '<div class="now-row"><span class="now-big now-out">차트 밖</span>' +
-        '<div class="now-t">' + (best ? "<b>" + esc(best.title) + "</b><span>기록 시작 후 최고 " + best.peak.rank + "위 · 같이 다시 올려 봐요</span>" : "<span>지금 TOP 100 안에 있는 곡이 없어요</span>") + "</div></div>");
+  function melonMsg(t) {
+    var el = document.createElement("div");
+    el.className = "now-box";
+    el.innerHTML = '<p class="now-lb">멜론 실시간</p><p class="now-wait">' + esc(t) + "</p>";
+    melonCell(el);
+  }
+
+  var melonP = fetch("data/melon.json?t=" + Math.floor(Date.now() / 6e5)).then(function (r) { if (!r.ok) throw "nofile"; return r.json(); });
+  var ranksP = fetch("data/ranks.json?t=" + Math.floor(Date.now() / 6e5)).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+
+  Promise.all([melonP, ranksP]).then(function (res) {
+    var db = res[0], rk = res[1];
+    var now = String(db.checked || "").slice(0, 13), songs = db.songs || {};
+    var hc = (db.charts || {}).hot100 || {}, hp = (hc.periods || {}).latest || {}, hh = hc.history || {};
+
+    /* TOP100 또는 HOT100 에 오른 곡을 모아 순위가 가장 높은 곡 하나를 크게 보여줘요 */
+    var ids = {};
+    Object.keys(songs).forEach(function (id) { if (songs[id].rank) ids[id] = 1; });
+    Object.keys(hp).forEach(function (id) { if (hp[id] && typeof hp[id].rank === "number") ids[id] = 1; });
+    var cand = Object.keys(ids).map(function (id) {
+      var s = songs[id] || {}, h = hp[id] || {};
+      var top = s.rank || null, hot = typeof h.rank === "number" ? h.rank : null;
+      return { id: id, s: s, top: top, hot: hot, best: Math.min(top || 999, hot || 999), title: s.title || h.title || "", artist: ar(s.artist || h.artist), img: s.img || h.img };
+    }).sort(function (a, b) { return a.best - b.best; });
+
+    if (!cand.length) {   /* 둘 다 차트 밖이면 칸을 없애고 나머지를 넓혀요 */
+      melonBox.remove();
+      if (grid) grid.classList.add("no-chart");
+      return;
     }
-  }).catch(function () {
-    melonCell('<p class="now-lb">멜론 실시간</p><p class="now-wait">실시간 순위는 자동 수집이 시작되면 보여요.</p>');
+
+    var f = cand[0], cs = [];
+    if (f.top) cs.push({ name: "TOP100", rank: f.top, chg: chgOf(f.s.history, f.top, now) });
+    if (f.hot) cs.push({ name: "HOT100", rank: f.hot, chg: chgOf(hh[f.id], f.hot, now) });
+    if (rk && rk.services) {
+      var rnow = String(rk.checked || "").slice(0, 13), fk = nkey(f.title);
+      OTHERS.forEach(function (o) {
+        var d = rk.services[o[0]], best = null;
+        if (!d) return;
+        Object.keys(d.songs || {}).forEach(function (id) {
+          var x = d.songs[id];
+          if (x.rank && nkey(x.title) === fk && (!best || x.rank < best.rank)) best = x;
+        });
+        if (best) cs.push({ name: o[1], rank: best.rank, chg: chgOf(best.history, best.rank, rnow) });
+      });
+    }
+
+    var ck = String(db.checked || ""), dd = new Date();
+    var today = dd.getFullYear() + "-" + pad(dd.getMonth() + 1) + "-" + pad(dd.getDate());
+    var when = (ck.slice(0, 10) === today ? "오늘 " : +ck.slice(5, 7) + "." + +ck.slice(8, 10) + " ") + ck.slice(11, 13) + ":00 기준";
+    var age = db.checkedAt ? (Date.now() - Date.parse(db.checkedAt)) / 36e5 : 0;
+    var stale = age >= 3;
+    if (stale) when = Math.floor(age) + "시간 전 기준";
+    var more = cand.length - 1;
+
+    var el = document.createElement("a");
+    el.className = "now-box now-chart";
+    el.href = "streams.html#melon";
+    el.innerHTML =
+      '<p class="now-lb"><i class="' + (stale ? "" : "live") + '"></i>멜론 실시간<em class="' + (stale ? "stale" : "") + '">' + esc(when) + "</em></p>" +
+      '<div class="nc-sg">' + thumb(f.img) + '<div class="nc-tx"><b>' + esc(f.title) + "</b><span>" + esc(f.artist) + "</span></div></div>" +
+      '<div class="nc-cells">' + cs.map(function (c, i) {
+        return '<div class="nc-c' + (i === 0 ? " hl" : "") + '"><small>' + c.name + "</small><b>" + c.rank + "<i>위</i></b><em>" + (c.chg || "") + "</em></div>";
+      }).join("") + "</div>" +
+      (more > 0 ? '<p class="nc-more">그 외 ' + more + "곡 진입 ›</p>" : "");
+    melonCell(el);
+  }).catch(function (e) {
+    melonMsg(e === "nofile" ? "실시간 순위는 자동 수집이 시작되면 보여요." : "실시간 순위를 불러오지 못했어요.");
   });
 
   if (typeof VIDEOS === "undefined") return;
@@ -83,7 +143,8 @@
         '<div class="now-t"><b>' + esc(r.v.title) + "</b><span>까지 <strong>" + fmt(left) + " 회</strong> 남음</span></div></div>" +
         '<div class="now-bar"><i style="width:' + pct.toFixed(1) + '%"></i></div>';
     }
-    var cur = box.querySelectorAll(".now-box")[1];
+    el.dataset.k = "mv";
+    var cur = box.querySelector('[data-k="mv"]');
     if (cur) cur.replaceWith(el);
   }
   mvCell(null, false);
