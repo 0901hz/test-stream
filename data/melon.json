@@ -1,7 +1,7 @@
 {
  "since": "2026-11-25 14:39",
- "checked": "2026-12-03 18:24",
- "checkedAt": "2026-12-03T09:24:37.187Z",
+ "checked": "2026-12-03 21:02",
+ "checkedAt": "2026-12-03T12:02:32.951Z",
  "songs": {
   "36617841": {
    "title": "Seven (feat. Latto) - Clean Ver.",
@@ -9,13 +9,13 @@
    "album": "Seven (feat. Latto) - Clean Ver.",
    "firstSeen": "2026-11-25 14:39",
    "peak": {
-    "rank": 57,
-    "at": "2026-11-28 00:01"
+    "rank": 51,
+    "at": "2026-12-03 21:02"
    },
    "img": "https://cdnimg.melon.co.kr/cm2/album/images/112/86/070/11286070_20230713181059_500.jpg",
-   "likeCnt": 235715,
-   "rank": 73,
-   "lastSeen": "2026-12-03 18:24",
+   "likeCnt": 235741,
+   "rank": 51,
+   "lastSeen": "2026-12-03 21:02",
    "history": {
     "2026-11-25 16": 76,
     "2026-11-25 18": 77,
@@ -182,7 +182,8 @@
     "2026-12-03 09": 80,
     "2026-12-03 12": 70,
     "2026-12-03 15": 67,
-    "2026-12-03 18": 73
+    "2026-12-03 18": 73,
+    "2026-12-03 21": 51
    },
    "daily": {
     "2026-11-26": 87,
@@ -193,16 +194,44 @@
     "2026-12-01": 88,
     "2026-12-02": 86
    }
+  },
+  "604165914": {
+   "title": "Love is Blind (Feat. Jung Kook of BTS)",
+   "artist": "코드 쿤스트 (CODE KUNST)",
+   "album": "Prankstar",
+   "firstSeen": "2026-12-03 21:02",
+   "peak": {
+    "rank": 33,
+    "at": "2026-12-03 21:02"
+   },
+   "img": "https://cdnimg.melon.co.kr/cm2/album/images/152/33/079/15233079_20261202161743_500.jpg",
+   "likeCnt": 24102,
+   "rank": 33,
+   "lastSeen": "2026-12-03 21:02",
+   "history": {
+    "2026-12-03 21": 33
+   }
   }
  },
  "dailyDate": "2026-12-02",
  "charts": {
   "hot100": {
    "periods": {
-    "latest": {}
+    "latest": {
+     "604165914": {
+      "rank": 7,
+      "title": "Love is Blind (Feat. Jung Kook of BTS)",
+      "artist": "코드&nbsp;쿤스트&nbsp;(CODE&nbsp;KUNST)코드&nbsp;쿤스트&nbsp;(CODE&nbsp;KUNST)",
+      "img": "https://cdnimg.melon.co.kr/cm2/album/images/152/33/079/15233079_20261202161743_500.jpg/melon/resize/120/quality/80/optimize"
+     }
+    }
    },
-   "at": "2026-11-30 21:39",
-   "history": {}
+   "at": "2026-12-03 21:02",
+   "history": {
+    "604165914": {
+     "2026-12-03 21": 7
+    }
+   }
   },
   "week": {
    "periods": {
