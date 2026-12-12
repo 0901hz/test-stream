@@ -53,11 +53,9 @@ nav a.on { color: var(--text); border-color: var(--accent); }
   .st-list, .lv-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* 멜론 탭 제목 옆 안내 (곡을 누르면 …) */
 .lv-hint { margin-left: 10px; font-size: 12px; font-weight: 400; color: #8a8a92; }
 @media (max-width: 600px) { .lv-hint { display: block; margin: 4px 0 0; } }
 
-/* 스포티파이: 어제 합계 · 정렬 · 다음 목표 막대 */
 .st-sum { margin: 0 0 10px; padding: 14px 18px; background: var(--surface); border-radius: 12px; }
 .st-sum-a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .st-sum small { font-size: 13px; color: var(--muted); }
@@ -66,7 +64,7 @@ nav a.on { color: var(--text); border-color: var(--accent); }
 .st-chips:empty { display: none; }
 .st-chips span { padding: 2px 10px; font-size: 12px; color: #cfcfd4; border: 1px solid #3a3a42; border-radius: 99px; }
 .st-chips span.g { color: var(--gold, #e8c170); border-color: rgba(232, 193, 112, 0.5); }
-@media (min-width: 601px) {   /* PC: 글자 | 요약 알약 | 합계 숫자 한 줄 */
+@media (min-width: 601px) {
   .st-sum { display: flex; align-items: center; }
   .st-sum-a { display: contents; }
   .st-sum small { order: 1; }
@@ -90,14 +88,11 @@ nav a.on { color: var(--text); border-color: var(--accent); }
 .st-main p.st-goal { display: flex; justify-content: space-between; margin: 4px 0 0; font-size: 11.5px; color: #8f8f98; }
 .st-main p.st-goal.big { margin-top: 2px; font-size: 11px; color: #6f6f78; }
 
-/* 막대: 평소 은색, 30일 안에 달성할 곡만 골드 */
 .st-bar i { background: var(--accent); }
 .st-bar.soon i { background: var(--gold, #e8c170); }
 .st-main p.st-goal.soon { color: var(--gold, #e8c170); }
 .st-main p.st-goal.empty { visibility: hidden; }
-/* 10억+ 알약: 골드 테두리 */
 .st-tag.bil { color: var(--gold, #e8c170); background: none; border-color: rgba(232, 193, 112, 0.5); font-weight: 700; }
-/* 일간: PC는 오른쪽, 폰은 누적 옆 */
 .st-dm { display: none; }
 .st-dm em { font-style: normal; font-weight: 700; color: var(--accent2); }
 @media (max-width: 600px) {
@@ -108,18 +103,15 @@ nav a.on { color: var(--text); border-color: var(--accent); }
   .st-main p.st-goal.empty { display: none; }
 }
 
-/* records-live.js 가 .lv-row 를 4칸(사진·순위·제목·하트)으로 바꿔서, 2칸짜리 차트별 줄은 더 강하게 지정해요 */
 .lv-row.mx-row { grid-template-columns: 72px minmax(0, 1fr); }
 .mx-row .lv-no small { display: inline; }
 #mxPane .rec-h:first-child { margin-top: 0; }
 
-/* 정국 곡 / 전체 보기 전환, 전체 100곡 목록 */
 .mx-seg { display: inline-flex; margin: 0 0 14px; padding: 2px; background: var(--surface); border-radius: 99px; }
 .mx-seg button { padding: 5px 14px; font: inherit; font-size: 12.5px; color: var(--muted); background: none; border: 0; border-radius: 99px; cursor: pointer; }
 .mx-seg button[aria-pressed="true"] { color: var(--text); background: var(--line); }
 
 
-/* 멜론 차트 한눈에 (melon-charts.html) */
 .ma-card { margin: 0 0 8px; padding: 14px 16px; background: var(--surface); border-radius: 12px; }
 .ma-card h3 { margin: 0; font-size: 15px; font-weight: 700; word-break: keep-all; }
 .ma-card > p { margin: 3px 0 12px; font-size: 12.5px; color: var(--muted); }
@@ -130,24 +122,21 @@ nav a.on { color: var(--text); border-color: var(--accent); }
 .ma-c b { font-size: 16px; font-weight: 800; color: var(--accent2); font-variant-numeric: tabular-nums; }
 .ma-c b i { margin-left: 1px; font-size: 11px; font-style: normal; font-weight: 600; color: var(--muted); }
 .ma-c b.no { font-weight: 400; color: #5a5a62; }
-.ma-c .mc-chg { margin-left: 6px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }   /* 차트별 .mc-cg 와 같은 크기 (PC 13px / 폰 12.5px) */
+.ma-c .mc-chg { margin-left: 6px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .ma-c .mc-chg.new { font-size: 11px; }
 .ma-list.lv-list { grid-template-columns: 1fr; }
 @media (max-width: 600px) { .ma-c { padding: 7px 6px; } .ma-c b { font-size: 15px; } .ma-c .mc-chg { display: block; margin: 1px 0 0; font-size: 12.5px; } .ma-c .mc-chg.new { font-size: 11px; } }
 
-/* 멜론 차트 종류: 알약 대신 밑줄 글자 탭 */
 .st-tabs.mx-tabs { display: flex; flex-wrap: nowrap; gap: 18px; margin: 0 0 14px; padding: 0; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: none; }
 .st-tabs.mx-tabs::-webkit-scrollbar { display: none; }
 .st-tabs.mx-tabs a { flex: none; padding: 8px 0; margin-bottom: -1px; font-size: 14px; color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; }
 .st-tabs.mx-tabs a:hover { color: var(--text); }
 .st-tabs.mx-tabs a[aria-current="page"] { color: var(--text); font-weight: 600; background: none; border-bottom-color: var(--accent2); }
 
-/* 목록 아래: 전체 100곡 보기 · 모든 차트 한눈에 */
 .mx-foot { display: flex; justify-content: flex-end; gap: 10px; margin: 4px 0 0; }
 .mx-foot a { font-size: 12.5px; color: var(--muted); text-decoration: none; white-space: nowrap; }
 .mx-foot a:hover { color: var(--text); }
 
-/* 차트별 목록: 멜론 차트 모양 (PC: 순위·변동 | 사진 | 곡정보 | 앨범 | 좋아요, 폰: 사진 | 순위·변동 | 곡정보) */
 .mc-list { margin: 0 0 8px; border-top: 1px solid var(--line); }
 .mc-hd, .mc-row { display: grid; align-items: center; column-gap: 14px; grid-template-columns: 40px 56px 56px minmax(0, 1.4fr) minmax(0, 1fr) 84px; grid-template-areas: "rk cg th tx al lk"; }
 .mc-list.nolike .mc-hd, .mc-list.nolike .mc-row { grid-template-columns: 40px 56px 56px minmax(0, 1.4fr) minmax(0, 1fr); grid-template-areas: "rk cg th tx al"; }
@@ -181,7 +170,6 @@ nav a.on { color: var(--text); border-color: var(--accent); }
   .mc-al { display: none; }
 }
 
-/* 차트 안내 (ⓘ): 제목 옆 버튼 + 팝업 */
 .gh-r { flex-direction: row; align-items: center; gap: 12px; }
 .ci-btn { display: inline-flex; align-items: center; gap: 4px; padding: 0; font: inherit; font-size: 13px; color: var(--muted); background: none; border: 0; cursor: pointer; }
 .ci-btn:hover { color: var(--text); }
@@ -194,3 +182,66 @@ nav a.on { color: var(--text); border-color: var(--accent); }
 .ci-box h4 { margin: 14px 0 3px; font-size: 13.5px; font-weight: 700; }
 .ci-box p { margin: 0; font-size: 13px; line-height: 1.65; color: #b0b0b8; word-break: keep-all; }
 @media (max-width: 600px) { .gh-r { justify-content: space-between; width: 100%; } }
+
+/* 차트 페이지 피크 뱃지 (홈 .nc-pk 와 같은 모양) */
+.ma-c .ma-pk { display: inline-block; margin-left: 5px; vertical-align: 2px; }
+.mc-cg .ma-pk { display: block; width: max-content; margin-top: 2px; }
+@media (max-width: 600px) { .ma-c .ma-pk { display: block; width: max-content; margin: 2px 0 0; } }
+.ma-c b.no.err, .ma-err { color: #6a6a72; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; }   /* 홈 ERROR 처럼 눈에 덜 띄게 */
+.ma-err { margin-right: 6px; }
+
+/* 동시간 대비 표 (곡별 카드 아래) */
+.ma-dod { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.ma-dod p { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 4px; font-size: 12.5px; font-weight: 800; color: var(--text); }
+.ma-dod p small { font-size: 11px; font-weight: 500; color: var(--muted); }
+.ma-dod table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.ma-dod tr:first-child td { padding: 2px 0 4px; font-size: 10.5px; font-weight: 600; color: var(--muted); }
+.ma-dod th { width: 22%; padding: 6px 0; text-align: left; font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.ma-dod th small { font-size: 10.5px; font-weight: 500; }
+.ma-dod td { text-align: center; font-size: 13.5px; font-weight: 800; color: var(--text); }
+.ma-dod tr + tr th, .ma-dod tr + tr td { border-top: 1px solid var(--line); }
+.ma-dod tr:nth-child(2) th, .ma-dod tr:nth-child(2) td { border-top: 0; }
+.ma-dod tr:not(:first-child) td, .ma-dod tr:not(:first-child) th { padding: 6px 0; }
+.ma-dod td i { display: block; font-style: normal; font-size: 10px; font-weight: 800; color: #8a8a92; }
+.ma-dod td i.u { color: #ff8a8a; } .ma-dod td i.d { color: #8fc3ff; }
+.ma-dod td.n { font-weight: 500; color: #5a5a62; }
+#stTabs { margin-bottom: 14px; }
+#stTabs ~ .st-pane { margin-top: 0; }
+/* 곡별 카드: 앨범 커버 */
+.ma-hd { display: flex; align-items: center; gap: 12px; }
+.ma-hd > div { min-width: 0; }
+.ma-cv { flex: none; width: 52px; height: 52px; border-radius: 12px; object-fit: cover; background: var(--line); box-shadow: 0 4px 12px rgba(0,0,0,.35); }
+.ma-hd { margin-bottom: 12px; }
+.ma-hd p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
+
+/* ── 곡별 카드: 새 모양 (시안) ── */
+.ma-card { padding: 18px; border-radius: 22px; background: #151518; box-shadow: inset 0 0 0 1px rgba(255,255,255,.05), 0 10px 30px rgba(0,0,0,.35); margin-bottom: 12px; }
+.ma-card h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+.ma-hd { margin-bottom: 14px; }
+.ma-grid { gap: 6px; }
+.ma-c { position: relative; padding: 8px 10px; background: #0b0b0d; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; }
+.ma-c.on { border-color: rgba(255,255,255,.28); }
+.ma-c b { display: block; margin-top: 2px; font-size: 17px; color: #f4f4f6; }
+.ma-c.on:has(.ma-pk) { border-color: #e8c170; }
+.ma-c .ma-pk { position: absolute; top: -8px; right: 8px; display: block; margin: 0; padding: 2px 7px 1px; font-size: 9.5px; line-height: 13px; border-radius: 99px; }
+.ma-grid { padding-top: 4px; }
+@media (max-width: 600px) {
+  .ma-c { padding: 7px 6px; }
+  .ma-c b { font-size: 15px; }
+  .ma-c .ma-pk { display: block; width: max-content; margin: 0; }
+}
+
+/* PC: 곡 카드를 두 줄로 나란히 (빈 공간 줄이기) */
+@media (min-width: 900px) {
+  #maBox:has(> .ma-card) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  #maBox > .ma-card { margin: 0; }
+}
+.ma-dod tr.td th, .ma-dod tr.td td { color: #fff; background: rgba(255,255,255,.06); }
+.ma-dod tr.td td { font-size: 14.5px; }
+.ma-dod tr.td th { padding-left: 8px; border-radius: 8px 0 0 8px; }
+.ma-dod tr.td td:last-child { border-radius: 0 8px 8px 0; }
+.ma-dod tr.td td.n { color: #5a5a62; }
+@media (max-width: 600px) {   /* 모바일: '멜론 TOP' 이 두 줄로 내려가지 않게 */
+  .ma-c { padding: 7px 5px; }
+  .ma-c small { font-size: 10.5px; letter-spacing: -0.03em; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+}
